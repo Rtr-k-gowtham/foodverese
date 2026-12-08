@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --fv-primary: #741B20;
+  --fv-primary-dark: #5B1418;
+  --fv-secondary: #38651C;
+  --fv-accent: #B69A63;
+  --fv-bg: #F7F5F0;
+  --fv-white: #FFFFFF;
+  --fv-text: #292725;
+  --fv-text-muted: #5C5752;
+  --fv-border: #E5E0D8;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--fv-text);
+    background-color: var(--fv-bg);
+  }
+
+  body {
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+@keyframes fvFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fvFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fv-hero-enter {
+  animation: fvFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fv-hero-enter-delay {
+  animation: fvFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.fv-modal-enter {
+  animation: fvFadeIn 0.2s ease-out both;
+}
+
+.font-cursive {
+  font-family: 'Caveat', cursive;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv-hero-enter,
+  .fv-hero-enter-delay,
+  .fv-modal-enter {
+    animation: none;
+  }
+}
