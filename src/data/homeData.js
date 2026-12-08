@@ -20,6 +20,42 @@ export const navigationItems = [
   { label: 'Contact & Resources', to: '/contact' },
 ];
 
+export const heroSlides = [
+  {
+    id: 'slide-culinary',
+    category: 'RTE & RTC Food Solutions',
+    title: 'Authentic Indian Flavours. Engineered for Business.',
+    description:
+      'Delivering authentic Ready-to-Eat and Ready-to-Cook food solutions through culinary expertise, advanced manufacturing and customised food partnerships.',
+    meta: ['Retort Technology', '60+ Culinary Solutions', 'Nagpur, India'],
+    image: '/images/hero-culinary.jpg',
+    imageAlt: 'Authentic Indian curries, gravies, and culinary preparations by Foodverse Global',
+    to: '/products',
+  },
+  {
+    id: 'slide-retort',
+    category: 'Retort Processing',
+    title: '12+ Months Ambient Shelf Life. Zero Chemical Preservatives.',
+    description:
+      'Calibrated thermal sterilization inside high-barrier multi-layer aluminum pouches locks in natural spice aroma and colour without cold-chain dependency.',
+    meta: ['Butibori Plant', 'Multi-Layer Pouches', 'HoReCa & Retail'],
+    image: '/images/retort-manufacturing.jpg',
+    imageAlt: 'Foodverse Global stainless steel retort food manufacturing facility',
+    to: '/manufacturing-quality',
+  },
+  {
+    id: 'slide-private-label',
+    category: 'Private Label & B2B',
+    title: 'Customised Formulations & Scalable Kitchen Supply.',
+    description:
+      'From 1 kg institutional pouches to retail private-label lines, our culinary R&D team partners with restaurants, QSRs, and export brands.',
+    meta: ['Custom Recipes', '1 kg & Retail Packs', 'Pan-India & Export'],
+    image: '/images/about-kitchen.jpg',
+    imageAlt: 'Commercial culinary preparation at Foodverse Global kitchen',
+    to: '/private-label',
+  },
+];
+
 export const trustHighlights = [
   {
     id: 'rte-rtc',
@@ -221,6 +257,212 @@ export const featuredProducts = [
       'Comforting lentil and rice preparation sealed via retort processing for ambient storage and quick heat-and-serve convenience.',
     image: '/images/cat-rte.jpg',
     imageAlt: 'Ready-to-eat Dal Khichdi meal',
+  },
+];
+
+export const instagramGallery = [
+  {
+    id: 'ig-1',
+    title: 'Classic Makhani Gravy',
+    category: 'Ready-to-Cook Gravies',
+    image: '/images/cat-gravies.jpg',
+  },
+  {
+    id: 'ig-2',
+    title: 'Hyderabadi Biryani Base',
+    category: 'Biryani Bases',
+    image: '/images/cat-biryani.jpg',
+  },
+  {
+    id: 'ig-3',
+    title: 'Regional Curry Bases',
+    category: 'Regional Gravies',
+    image: '/images/cat-regional.jpg',
+  },
+  {
+    id: 'ig-4',
+    title: 'Jain Palak & Paneer',
+    category: 'Jain Food Solutions',
+    image: '/images/cat-jain.jpg',
+  },
+  {
+    id: 'ig-5',
+    title: 'Heat & Eat Dal Khichdi',
+    category: 'Ready-to-Eat Foods',
+    image: '/images/cat-rte.jpg',
+  },
+  {
+    id: 'ig-6',
+    title: 'Moong Dal & Gajar Halwa',
+    category: 'Sweets & Premixes',
+    image: '/images/cat-sweets.jpg',
+  },
+  {
+    id: 'ig-7',
+    title: 'Concentrated Cooking Bases',
+    category: 'Sauces & Pastes',
+    image: '/images/cat-sauces.jpg',
+  },
+  {
+    id: 'ig-8',
+    title: 'Mint & Achari Accompaniments',
+    category: 'Marinades & Chutneys',
+    image: '/images/cat-chutneys.jpg',
+  },
+];
+
+export const culinaryInsights = [
+  {
+    id: 'insight-retort',
+    category: 'Retort Technology',
+    title: 'How Industrial Retort Sterilization Preserves Authentic Indian Flavour',
+    meta: ['Butibori Plant', '12+ Months Shelf Life', 'Preservative-Free'],
+    description:
+      'Calibrated autoclave sterilization inside high-barrier multi-layer aluminum pouches eliminates pathogens while locking in slow-cooked spice aroma, colour, and culinary texture at ambient room temperature.',
+    image: '/images/retort-manufacturing.jpg',
+    imageAlt: 'Foodverse Global stainless steel retort manufacturing unit',
+    to: '/manufacturing-quality',
+  },
+  {
+    id: 'insight-kitchen',
+    category: 'Kitchen Precision',
+    title: 'Standardising Multi-Outlet Menus Without Compromising Chef Craft',
+    meta: ['HoReCa & QSR', '1 kg Pouches', 'Zero Prep Wastage'],
+    description:
+      'Replace hours of onion peeling, tomato simmering, and masala grinding with batch-consistent base gravies—cutting ticket turnaround times and preserving identical flavour across every outlet.',
+    image: '/images/about-kitchen.jpg',
+    imageAlt: 'Foodverse Global commercial kitchen preparation',
+    to: '/industry-solutions',
+  },
+];
+
+export const popularCarouselItems = [
+  {
+    id: 'pop-1',
+    name: 'Classic Makhani Gravy',
+    category: 'Ready-to-Cook',
+    image: '/images/product/12.png',
+    isPouch: true,
+    to: '/products?category=ready-to-cook-gravies',
+  },
+  {
+    id: 'pop-2',
+    name: 'Bhuna Gravy',
+    category: 'Ready-to-Cook',
+    image: '/images/product/10.png',
+    isPouch: true,
+    to: '/products?category=ready-to-cook-gravies',
+  },
+  {
+    id: 'pop-3',
+    name: 'Classic Yellow Gravy',
+    category: 'Ready-to-Cook',
+    image: '/images/product/11.png',
+    isPouch: true,
+    to: '/products?category=ready-to-cook-gravies',
+  },
+  {
+    id: 'pop-4',
+    name: 'Palak Gravy Base',
+    category: 'Ready-to-Cook',
+    image: '/images/product/13.png',
+    isPouch: true,
+    to: '/products?category=ready-to-cook-gravies',
+  },
+  {
+    id: 'pop-5',
+    name: 'White Mughlai Gravy',
+    category: 'Ready-to-Cook',
+    image: '/images/product/14.png',
+    isPouch: true,
+    to: '/products?category=ready-to-cook-gravies',
+  },
+  {
+    id: 'pop-6',
+    name: 'Chop Masala Base',
+    category: 'Concentrated Bases',
+    image: '/images/product/15.png',
+    isPouch: true,
+    to: '/products?category=sauces',
+  },
+  {
+    id: 'pop-7',
+    name: 'Hyderabadi Biryani Base',
+    category: 'Biryani Bases',
+    image: '/images/cat-biryani.jpg',
+    isPouch: false,
+    to: '/products?category=biryani-bases',
+  },
+  {
+    id: 'pop-8',
+    name: 'Moong Dal Halwa',
+    category: 'Sweets & Premixes',
+    image: '/images/cat-sweets.jpg',
+    isPouch: false,
+    to: '/products?category=sweets-and-premixes',
+  },
+];
+
+export const industryShowcaseGrid = [
+  {
+    id: 'grid-hotels',
+    category: 'Hospitality',
+    meta: ['Banquets', 'Room Service', 'Ambient Storage'],
+    title: 'Hotels & Resorts',
+    description:
+      'Consistent banquet, room-service, and multi-cuisine kitchen execution across properties with zero cold-chain strain.',
+    image: '/images/hero-culinary.jpg',
+    to: '/industry-solutions',
+  },
+  {
+    id: 'grid-restaurants',
+    category: 'Foodservice',
+    meta: ['Faster Tickets', 'Uniform Yield', 'Chef Finishing'],
+    title: 'Restaurants',
+    description:
+      'Reduced prep labour and faster ticket times while maintaining chef-grade regional flavour on every plate.',
+    image: '/images/cat-gravies.jpg',
+    to: '/industry-solutions',
+  },
+  {
+    id: 'grid-qsr',
+    category: 'Scaling',
+    meta: ['Multi-Outlet', 'Zero Drift', '1 kg Pouches'],
+    title: 'QSR & Cloud Kitchens',
+    description:
+      'Standardised gravy and sauce bases built for multi-outlet consistency and rapid delivery-kitchen scaling.',
+    image: '/images/cat-biryani.jpg',
+    to: '/industry-solutions',
+  },
+  {
+    id: 'grid-catering',
+    category: 'Institutional',
+    meta: ['High Volume', 'Jain Variants', 'Predictable Cost'],
+    title: 'Catering & Institutions',
+    description:
+      'High-volume institutional packs engineered for predictable portion yield, dietary compliance, and minimal wastage.',
+    image: '/images/cat-rte.jpg',
+    to: '/industry-solutions',
+  },
+  {
+    id: 'grid-central',
+    category: 'Commissary',
+    meta: ['Concentrates', 'Chop Masala', 'Hub & Spoke'],
+    title: 'Central Kitchens',
+    description:
+      'Concentrated bases and ambient pouches that simplify hub-and-spoke food distribution across cities.',
+    image: '/images/cat-sauces.jpg',
+    to: '/industry-solutions',
+  },
+  {
+    id: 'grid-fmcg',
+    category: 'Private Label',
+    meta: ['Retail Packs', 'Custom R&D', 'Export Ready'],
+    title: 'FMCG & Retail Brands',
+    description:
+      'Shelf-stable Ready-to-Eat meals and cooking gravies ready for modern trade, retail shelves, and export markets.',
+    image: '/images/cat-sweets.jpg',
+    to: '/private-label',
   },
 ];
 

@@ -4,7 +4,7 @@ import Container from './Container';
 import Button from './Button';
 
 /**
- * Reusable closing CTA banner supporting light and maroon variants.
+ * Reusable closing CTA banner aligned with the index-3.php theme.
  */
 export default function CTASection({
   label,
@@ -14,37 +14,37 @@ export default function CTASection({
   secondaryButton,
   variant = 'light',
 }) {
-  const isMaroon = variant === 'maroon';
+  const isDark = variant === 'maroon';
 
   return (
-    <section className={isMaroon ? 'bg-[#741B20] py-16 text-white' : 'bg-[#F7F5F0] py-16'}>
+    <section className={isDark ? 'bg-[#27272f] py-16 text-white' : 'bg-[#f1f2f6] py-16'}>
       <Container>
         <div
           className={`flex flex-col items-start justify-between gap-6 p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12 ${
-            isMaroon ? 'border border-white/15 bg-[#5B1418]/40' : 'border border-[#E5E0D8] bg-white'
+            isDark ? 'border border-white/15 bg-[#1b1b21]' : 'border border-[#efefef] bg-white'
           }`}
         >
           <div className="max-w-2xl">
             {label && (
               <p
-                className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${
-                  isMaroon ? 'text-[#B69A63]' : 'text-[#38651C]'
+                className={`font-cursive text-[19px] font-normal tracking-[1.5px] capitalize ${
+                  isDark ? 'text-[#beb996]' : 'text-[#de9190]'
                 }`}
               >
-                {label}
+                {label.toLowerCase()}
               </p>
             )}
             <h2
               className={`mt-2 text-2xl font-semibold leading-[1.2] tracking-[-0.015em] sm:text-3xl ${
-                isMaroon ? 'text-white' : 'text-[#292725]'
+                isDark ? 'text-white' : 'text-[#27272f]'
               }`}
             >
               {title}
             </h2>
             {description && (
               <p
-                className={`mt-2.5 text-[14.5px] leading-[1.65] ${
-                  isMaroon ? 'text-white/85' : 'text-[#5C5752]'
+                className={`mt-2.5 text-[14.5px] leading-[1.7] ${
+                  isDark ? 'text-white/85' : 'text-[#5e5e5e]'
                 }`}
               >
                 {description}
@@ -57,7 +57,7 @@ export default function CTASection({
               <Button
                 to={primaryButton.to}
                 onClick={primaryButton.onClick}
-                variant={isMaroon ? 'light' : 'primary'}
+                variant={isDark ? 'light' : 'primary'}
                 size="lg"
               >
                 {primaryButton.label}
@@ -68,7 +68,7 @@ export default function CTASection({
               <Button
                 to={secondaryButton.to}
                 onClick={secondaryButton.onClick}
-                variant={isMaroon ? 'outlineLight' : 'outlineDark'}
+                variant={isDark ? 'outlineLight' : 'outlineDark'}
                 size="lg"
               >
                 {secondaryButton.label}
