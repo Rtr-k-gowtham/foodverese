@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import Button from './Button';
 import ProductAccordion from './ProductAccordion';
@@ -81,7 +82,9 @@ export default function ProductShowcase({ product, onEnquire }) {
             </div>
 
             <h3 className="mt-3 text-xl font-semibold text-[#292725] sm:text-2xl">
-              {product.name}
+              <Link to={`/products/${product.id}`} className="hover:text-[#741B20] transition-colors">
+                {product.name}
+              </Link>
             </h3>
 
             <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#5C5752]">
@@ -128,12 +131,19 @@ export default function ProductShowcase({ product, onEnquire }) {
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button
+              to={`/products/${product.id}`}
               variant="primary"
+              size="md"
+            >
+              View Full Details
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outlineDark"
               size="md"
               onClick={() => onEnquire(product.name)}
             >
               Enquire for This Product
-              <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </div>

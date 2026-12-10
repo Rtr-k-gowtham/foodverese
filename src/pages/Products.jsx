@@ -1,13 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { X } from 'lucide-react';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Container from '../components/common/Container';
 import PageHero from '../components/common/PageHero';
-import ProductFilters from '../components/common/ProductFilters';
-import ProductShowcase from '../components/common/ProductShowcase';
-import CTASection from '../components/common/CTASection';
 import EnquiryForm from '../components/common/EnquiryForm';
 import { catalogueCategories, catalogueProducts } from '../data/productsData';
 
@@ -17,8 +14,9 @@ import { catalogueCategories, catalogueProducts } from '../data/productsData';
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = searchParams.get('category') || 'all';
+  const initialSearch = searchParams.get('search') || '';
 
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState(initialCat);
   const [selectedCuisine, setSelectedCuisine] = useState('all');
   const [selectedFormat, setSelectedFormat] = useState('all');
@@ -27,9 +25,9 @@ export default function Products() {
 
   useEffect(() => {
     const paramCat = searchParams.get('category');
-    if (paramCat) {
-      setSelectedCategory(paramCat);
-    }
+    const paramSearch = searchParams.get('search');
+    if (paramCat) setSelectedCategory(paramCat);
+    if (paramSearch !== null) setSearch(paramSearch);
   }, [searchParams]);
 
   const cuisines = useMemo(
@@ -84,77 +82,36 @@ export default function Products() {
       <Header onOpenQuote={() => setEnquiryProduct('Bulk Product Catalogue Enquiry')} />
 
       <main>
-        {/* Section 1 – Page Header */}
+        {/* Section 1 – Torn-Edge Brand Hero Banner */}
         <PageHero
           label="Foodverse Global Portfolio"
           title="Our Products"
-          description="Explore Foodverse Global's Ready-to-Eat and Ready-to-Cook Indian culinary range—engineered for commercial kitchens, institutional catering, and retail partners."
           breadcrumbs={[{ label: 'Our Products' }]}
+          bottomFill="#F7F5F0"
         />
 
-        {/* Section 2 & 3 – Filters & Sticky Category Navigation + Product Catalogue */}
+        {/* Section 2 – 4-Column Product Catalogue */}
         <section className="py-10 lg:py-14">
           <Container>
-            <ProductFilters
-              search={search}
-              onSearchChange={setSearch}
-              selectedCategory={selectedCategory}
-              onCategoryChange={handleCategorySelect}
-              selectedCuisine={selectedCuisine}
-              onCuisineChange={setSelectedCuisine}
-              selectedFormat={selectedFormat}
-              onFormatChange={setSelectedFormat}
-              selectedDietary={selectedDietary}
-              onDietaryChange={setSelectedDietary}
-              categories={catalogueCategories}
-              cuisines={cuisines}
-              onClear={clearFilters}
-              totalCount={filteredProducts.length}
-            />
+            {(search.trim() !== '' || selectedCategory !== 'all') && (
+              <div className="mb-6 flex items-center justify-between border border-[#E5E0D8] bg-white px-4 py-2.5 text-[13px] text-[#5C5752]">
+                <span>
+                  Showing <strong className="font-semibold text-[#292725]">{filteredProducts.length}</strong>{' '}
+                  filtered {filteredProducts.length === 1 ? 'product' : 'products'}
+                </span>
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="font-semibold text-[#741B20] hover:underline cursor-pointer"
+                >
+                  Show all products
+                </button>
+              </div>
+            )}
 
-            <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start">
-              {/* Sticky Category Sidebar */}
-              <aside className="w-full lg:w-[260px] lg:shrink-0">
-                <div className="sticky top-[88px] border border-[#E5E0D8] bg-white p-4">
-                  <h2 className="border-b border-[#E5E0D8] pb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#741B20]">
-                    Categories
-                  </h2>
-                  <ul className="mt-2.5 space-y-1">
-                    <li>
-                      <button
-                        type="button"
-                        onClick={() => handleCategorySelect('all')}
-                        className={`w-full rounded-[3px] px-2.5 py-1.5 text-left text-[13px] transition-colors cursor-pointer ${
-                          selectedCategory === 'all'
-                            ? 'bg-[#741B20] font-medium text-white'
-                            : 'text-[#292725] hover:bg-[#F7F5F0]'
-                        }`}
-                      >
-                        All Categories
-                      </button>
-                    </li>
-                    {catalogueCategories.map((cat) => (
-                      <li key={cat.id}>
-                        <button
-                          type="button"
-                          onClick={() => handleCategorySelect(cat.id)}
-                          className={`w-full rounded-[3px] px-2.5 py-1.5 text-left text-[13px] transition-colors cursor-pointer ${
-                            selectedCategory === cat.id
-                              ? 'bg-[#741B20] font-medium text-white'
-                              : 'text-[#292725] hover:bg-[#F7F5F0]'
-                          }`}
-                        >
-                          {cat.name}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </aside>
-
-              {/* Section 4 & 5 – Grouped Category Sections & Two-Column Product Details */}
-              <div className="min-w-0 flex-1 space-y-12">
-                {groupedCategories.length === 0 ? (
+            <div className="space-y-12">
+              {/* Section 4 & 5 – Grouped Category Sections & 4-Column Product Grid */}
+              {groupedCategories.length === 0 ? (
                   <div className="border border-[#E5E0D8] bg-white p-10 text-center">
                     <p className="text-[16px] font-semibold text-[#292725]">
                       No matching products found.
@@ -195,38 +152,55 @@ export default function Products() {
                         </div>
                       </div>
 
-                      <div className="space-y-6">
+                      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                         {group.products.map((product) => (
-                          <ProductShowcase
+                          <Link
                             key={product.id}
-                            product={product}
-                            onEnquire={(name) => setEnquiryProduct(name)}
-                          />
+                            to={`/products/${product.id}`}
+                            className="group flex flex-col overflow-hidden rounded-[4px] border border-[#E5E0D8] bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B69A63] hover:shadow-md"
+                          >
+                            {/* Top Image + Overlapping Circular Stitched Badge */}
+                            <div className="relative border-b border-[#f0f0f0] bg-white">
+                              <div className="aspect-[4/3.6] w-full overflow-hidden bg-white">
+                                <img
+                                  src={product.image}
+                                  alt={product.name}
+                                  className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.04] ${
+                                    product.image.includes('/product')
+                                      ? 'object-contain p-5'
+                                      : 'object-cover'
+                                  }`}
+                                  loading="lazy"
+                                />
+                              </div>
+
+                              {/* Overlapping Circular Stitched Badge */}
+                              <span className="absolute right-4 -bottom-6 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-[#27272f] p-1 text-white shadow-md transition-colors duration-300 group-hover:bg-[#741B20]">
+                                <span className="flex h-full w-full items-center justify-center rounded-full border border-dashed border-white/60 text-[11px] font-semibold tracking-wide">
+                                  {product.dietary === 'Jain' ? 'Jain' : product.formatType}
+                                </span>
+                              </span>
+                            </div>
+
+                            {/* Card Body */}
+                            <div className="flex flex-1 flex-col p-6 pt-8">
+                              <h3 className="text-[17px] font-semibold leading-snug text-[#27272f] transition-colors group-hover:text-[#741B20]">
+                                {product.name}
+                              </h3>
+                              <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-[1.65] text-[#5e5e5e]">
+                                {product.overview}
+                              </p>
+                            </div>
+                          </Link>
                         ))}
                       </div>
                     </section>
                   ))
                 )}
-              </div>
             </div>
           </Container>
         </section>
 
-        {/* Section 6 – Bulk Enquiry CTA */}
-        <CTASection
-          label="Institutional & Bulk Supply"
-          title="Looking for Bulk Food Manufacturing Solutions?"
-          description="Connect with our Nagpur team for 1 kg HoReCa packs, custom recipe calibration, or full catalogue specifications."
-          primaryButton={{
-            label: 'Request a Quote',
-            onClick: () => setEnquiryProduct('Bulk Food Manufacturing Solutions'),
-          }}
-          secondaryButton={{
-            label: 'Download Product Catalogue',
-            to: '/contact',
-          }}
-          variant="maroon"
-        />
       </main>
 
       <Footer />

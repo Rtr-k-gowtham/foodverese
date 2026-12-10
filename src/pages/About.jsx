@@ -1,50 +1,76 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Check, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Container from '../components/common/Container';
 import PageHero from '../components/common/PageHero';
-import SectionHeading from '../components/common/SectionHeading';
+import Reveal from '../components/common/Reveal';
 import CTASection from '../components/common/CTASection';
 import { aboutPageData } from '../data/pagesData';
 
+const galleryStripTop = [
+  { src: '/images/cat-gravies.jpg', title: 'Ready-to-Cook Gravies' },
+  { src: '/images/cat-biryani.jpg', title: 'Biryani & Rice Bases' },
+  { src: '/images/retort-manufacturing.jpg', title: 'Retort Sterilization' },
+  { src: '/images/cat-sweets.jpg', title: 'Traditional Sweets' },
+];
+
+const partnerHighlights = [
+  {
+    quote:
+      'Consistent batch viscosity and authentic slow-cooked flavour allow our multi-city kitchens to plate signature curries in minutes without compromising culinary standards.',
+    author: 'HoReCa & Restaurant Partners',
+    role: 'Ready-to-Cook Gravy Systems',
+  },
+  {
+    quote:
+      'Retort-sterilized multi-layer pouches give us 12+ months of ambient shelf stability—removing cold-chain bottlenecks across regional distribution and export.',
+    author: 'Institutional & Export Buyers',
+    role: 'Ambient Retort Technology',
+  },
+  {
+    quote:
+      'Dedicated onion-free and garlic-free Jain formulations let our banquet and catering teams serve diverse dietary requirements with complete confidence.',
+    author: 'Catering & Hospitality Groups',
+    role: 'Jain & Regional Solutions',
+  },
+];
+
+const bottomGallery = [
+  { src: '/images/cat-gravies.jpg', alt: 'Classic Indian gravies' },
+  { src: '/images/cat-regional.jpg', alt: 'Regional Indian curry bases' },
+  { src: '/images/cat-jain.jpg', alt: 'Jain culinary preparations' },
+  { src: '/images/cat-rte.jpg', alt: 'Ready-to-eat Indian meals' },
+  { src: '/images/cat-chutneys.jpg', alt: 'Chutneys and marinades' },
+];
+
 /**
  * Page 03 – About Us (/about)
+ * Structured after the Foodily About layout in Foodverse Global branding.
  */
 export default function About() {
+  const [quoteIdx, setQuoteIdx] = useState(0);
+
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#292725]">
+    <div className="min-h-screen bg-white text-[#292725]">
       <Header />
 
       <main>
-        {/* 01. About Foodverse Global Hero */}
+        {/* 01. Page Title Hero Banner */}
         <PageHero
-          label={aboutPageData.hero.label}
-          title={aboutPageData.hero.title}
-          description={aboutPageData.hero.description}
+          label="Foodverse Global Pvt. Ltd."
+          title="About Us"
           breadcrumbs={[{ label: 'About Us' }]}
+          bottomFill="#FFFFFF"
         />
 
-        {/* 02. Our Story */}
-        <section className="bg-white py-16 lg:py-20">
+        {/* 02. History / Story Section (Left Tall Photo + Right Editorial Content) */}
+        <section className="bg-white py-16 lg:py-24">
           <Container>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <SectionHeading
-                  label={aboutPageData.story.label}
-                  title={aboutPageData.story.title}
-                />
-                <div className="mt-5 space-y-4 text-[14.5px] leading-[1.7] text-[#5C5752]">
-                  {aboutPageData.story.paragraphs.map((p, idx) => (
-                    <p key={idx} className={idx === 0 ? 'text-[15px] text-[#292725]' : ''}>
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="border border-[#E5E0D8] bg-[#F7F5F0] p-2.5">
-                  <div className="aspect-[16/11] w-full overflow-hidden">
+            <Reveal>
+              <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+                <div className="lg:col-span-6">
+                  <div className="aspect-[4/4.4] w-full overflow-hidden rounded-[4px] border border-[#E5E0D8] bg-white">
                     <img
                       src={aboutPageData.story.image}
                       alt={aboutPageData.story.imageAlt}
@@ -52,96 +78,114 @@ export default function About() {
                     />
                   </div>
                 </div>
+
+                <div className="lg:col-span-6">
+                  <p className="font-cursive text-[17px] font-medium text-[#B69A63]">
+                    Our Vision And History
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold leading-[1.18] tracking-[-0.015em] text-[#292725] sm:text-3xl lg:text-[36px]">
+                    Bringing Authentic Food{' '}
+                    <span className="text-[#741B20]/85">Experiences to Every Table.</span>
+                  </h2>
+
+                  <div className="mt-4 space-y-3.5 text-[14.5px] leading-[1.7] text-[#5C5752]">
+                    {aboutPageData.story.paragraphs.map((p, idx) => (
+                      <p key={idx} className={idx === 0 ? 'text-[15px] text-[#292725]' : ''}>
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+
+                  <ul className="mt-6 space-y-3">
+                    {[
+                      'Traditional Indian spice craft & authentic regional formulations',
+                      'Advanced retort sterilization for 12+ months ambient shelf life',
+                      'Dedicated B2B, HoReCa, and private-label manufacturing from Nagpur',
+                    ].map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 text-[14px] font-medium text-[#292725]"
+                      >
+                        <Check
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#741B20]"
+                          strokeWidth={2.2}
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </Container>
         </section>
 
-        {/* 03. Vision & Mission */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        {/* 03. Four-Column Culinary & Manufacturing Showcase Strip */}
+        <section className="border-y border-[#E5E0D8] bg-white">
+          <div className="grid grid-cols-2 lg:grid-cols-4">
+            {galleryStripTop.map((item) => (
+              <div
+                key={item.title}
+                className="group relative aspect-[4/3] overflow-hidden border-r border-b border-[#E5E0D8] last:border-r-0 lg:border-b-0"
+              >
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#292725]/70 via-transparent to-transparent p-4">
+                  <span className="text-[13px] font-semibold tracking-wide text-white">
+                    {item.title}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 04. Vision & Mission + Manufacturing Philosophy */}
+        <section className="border-b border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
           <Container>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="border border-[#E5E0D8] bg-white p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#741B20]">
+                <p className="font-cursive text-[16px] font-medium text-[#741B20]">
                   {aboutPageData.visionMission.vision.label}
                 </p>
-                <h2 className="mt-2.5 text-2xl font-semibold text-[#292725]">
+                <h3 className="mt-1.5 text-xl font-semibold text-[#292725] sm:text-2xl">
                   {aboutPageData.visionMission.vision.title}
-                </h2>
+                </h3>
                 <p className="mt-3 text-[14.5px] leading-[1.7] text-[#5C5752]">
                   {aboutPageData.visionMission.vision.body}
                 </p>
               </div>
 
               <div className="border border-[#E5E0D8] bg-white p-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#38651C]">
+                <p className="font-cursive text-[16px] font-medium text-[#38651C]">
                   {aboutPageData.visionMission.mission.label}
                 </p>
-                <h2 className="mt-2.5 text-2xl font-semibold text-[#292725]">
+                <h3 className="mt-1.5 text-xl font-semibold text-[#292725] sm:text-2xl">
                   {aboutPageData.visionMission.mission.title}
-                </h2>
+                </h3>
                 <p className="mt-3 text-[14.5px] leading-[1.7] text-[#5C5752]">
                   {aboutPageData.visionMission.mission.body}
                 </p>
               </div>
             </div>
-          </Container>
-        </section>
 
-        {/* 04. Leadership */}
-        <section className="bg-white py-16 lg:py-20">
-          <Container>
-            <SectionHeading
-              label="Leadership"
-              title="Guided by Culinary Passion & Operational Discipline."
-              description="Meet the founders and directors driving Foodverse Global Pvt. Ltd. from Nagpur, Maharashtra."
-            />
-
-            <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {aboutPageData.leadership.map((leader) => (
-                <article
-                  key={leader.name}
-                  className="flex flex-col border border-[#E5E0D8] bg-white p-7 sm:flex-row sm:items-start sm:gap-6"
-                >
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[3px] bg-[#741B20] text-lg font-semibold tracking-wider text-white">
-                    {leader.initials}
-                  </div>
-                  <div className="mt-4 sm:mt-0">
-                    <h3 className="text-lg font-semibold text-[#292725]">{leader.name}</h3>
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#B69A63]">
-                      {leader.role}
-                    </p>
-                    <p className="mt-3 text-[14px] leading-[1.65] text-[#5C5752]">
-                      {leader.bio}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* 05. Our Manufacturing Philosophy */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
-          <Container>
-            <SectionHeading
-              label="Core Pillars"
-              title="Our Manufacturing Philosophy"
-            />
-
-            <div className="mt-10 grid grid-cols-1 border-t border-l border-[#E5E0D8] bg-white sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 border-t border-l border-[#E5E0D8] bg-white sm:grid-cols-2 lg:grid-cols-4">
               {aboutPageData.philosophy.map((item, idx) => (
                 <div
                   key={item.title}
-                  className="border-r border-b border-[#E5E0D8] p-6 lg:p-7"
+                  className="border-r border-b border-[#E5E0D8] p-6"
                 >
                   <span className="text-[11px] font-bold tracking-[0.12em] text-[#B69A63]">
                     0{idx + 1}
                   </span>
-                  <h3 className="mt-3 text-[17px] font-semibold text-[#292725]">
+                  <h4 className="mt-2.5 text-[16px] font-semibold text-[#292725]">
                     {item.title}
-                  </h3>
-                  <p className="mt-2 text-[13.5px] leading-[1.65] text-[#5C5752]">
+                  </h4>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#5C5752]">
                     {item.description}
                   </p>
                 </div>
@@ -150,36 +194,91 @@ export default function About() {
           </Container>
         </section>
 
-        {/* 06. Our Commitment */}
-        <section className="bg-white py-16 lg:py-20">
+        {/* 05. Partner Perspectives / Testimonial Carousel */}
+        <section className="border-t border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
           <Container>
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="order-2 lg:order-1 lg:col-span-6">
-                <div className="border border-[#E5E0D8] bg-[#F7F5F0] p-2.5">
-                  <div className="aspect-[16/10] w-full overflow-hidden">
-                    <img
-                      src={aboutPageData.commitment.image}
-                      alt={aboutPageData.commitment.imageAlt}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div className="order-1 lg:order-2 lg:col-span-6">
-                <SectionHeading
-                  label={aboutPageData.commitment.label}
-                  title={aboutPageData.commitment.title}
-                />
-                <p className="mt-4 text-[14.5px] leading-[1.7] text-[#5C5752]">
-                  {aboutPageData.commitment.body}
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="font-cursive text-[17px] font-medium text-[#741B20]">
+                Partner Perspectives
+              </p>
+              <h2 className="mt-1.5 text-2xl font-semibold text-[#292725] sm:text-3xl">
+                What Food Businesses Value
+              </h2>
+
+              <div className="mt-8 border border-[#E5E0D8] bg-white p-8 sm:p-10">
+                <Quote className="mx-auto h-7 w-7 text-[#B69A63]" />
+                <p className="mt-4 text-[15.5px] leading-[1.75] text-[#292725] sm:text-[17px]">
+                  &ldquo;{partnerHighlights[quoteIdx].quote}&rdquo;
                 </p>
+                <div className="mt-6">
+                  <p className="text-[14px] font-semibold text-[#741B20]">
+                    {partnerHighlights[quoteIdx].author}
+                  </p>
+                  <p className="text-[12px] text-[#5C5752]">
+                    {partnerHighlights[quoteIdx].role}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQuoteIdx((i) => (i <= 0 ? partnerHighlights.length - 1 : i - 1))
+                    }
+                    aria-label="Previous highlight"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E0D8] text-[#292725] transition-colors hover:border-[#741B20] hover:text-[#741B20] cursor-pointer"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <div className="flex items-center gap-1.5">
+                    {partnerHighlights.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setQuoteIdx(idx)}
+                        aria-label={`Highlight ${idx + 1}`}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          quoteIdx === idx ? 'w-5 bg-[#741B20]' : 'w-2 bg-[#E5E0D8]'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQuoteIdx((i) => (i >= partnerHighlights.length - 1 ? 0 : i + 1))
+                    }
+                    aria-label="Next highlight"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E0D8] text-[#292725] transition-colors hover:border-[#741B20] hover:text-[#741B20] cursor-pointer"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </Container>
         </section>
 
-        {/* 07. Final CTA */}
+        {/* 07. Bottom Full-Width Culinary Gallery Strip */}
+        <section className="border-t border-[#E5E0D8] bg-white">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+            {bottomGallery.map((img) => (
+              <div
+                key={img.alt}
+                className="aspect-[4/3] overflow-hidden border-r border-[#E5E0D8] last:border-r-0"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 08. Final CTA */}
         <CTASection
           label="Partner With Us"
           title="Let's Build Better Food Solutions Together."

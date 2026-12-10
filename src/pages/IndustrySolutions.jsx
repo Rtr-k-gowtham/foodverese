@@ -23,6 +23,7 @@ export default function IndustrySolutions() {
           title={industryPageData.hero.title}
           description={industryPageData.hero.description}
           breadcrumbs={[{ label: 'B2B Solutions' }]}
+          bottomFill="#FFFFFF"
         />
 
         {/* 02. Foodservice & Hospitality – Alternating Editorial Sections */}

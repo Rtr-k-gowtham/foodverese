@@ -25,6 +25,7 @@ export default function ManufacturingQuality() {
           title={manufacturingPageData.hero.title}
           description={manufacturingPageData.hero.description}
           breadcrumbs={[{ label: 'Manufacturing & Quality' }]}
+          bottomFill="#FFFFFF"
         />
 
         {/* 02. Product Manufacturing */}

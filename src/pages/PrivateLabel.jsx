@@ -22,7 +22,8 @@ export default function PrivateLabel() {
           label={privateLabelData.hero.label}
           title={privateLabelData.hero.title}
           description={privateLabelData.hero.description}
-          dark
+          breadcrumbs={[{ label: 'Private Label' }]}
+          bottomFill="#FFFFFF"
         />
 
         {/* 02. Introduction */}

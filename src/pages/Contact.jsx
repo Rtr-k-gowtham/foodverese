@@ -26,6 +26,7 @@ export default function Contact() {
           title="Connect With Foodverse Global."
           description="Reach out to our team in Nagpur for B2B product supply, institutional pricing, sample requests, or private-label manufacturing."
           breadcrumbs={[{ label: 'Contact & Resources' }]}
+          bottomFill="#FFFFFF"
         />
 
         {/* 02. Contact Information (Two-Column Layout) */}

@@ -6,9 +6,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  Flame,
   Maximize2,
+  Package,
   Play,
   Send,
+  ShieldCheck,
+  Utensils,
   X,
 } from 'lucide-react';
 import Header from '../components/layout/Header';
@@ -31,6 +35,9 @@ import {
   popularCarouselItems,
   productCategories,
 } from '../data/homeData';
+import { catalogueProducts } from '../data/productsData';
+
+const gravyPouches = catalogueProducts.filter((p) => p.image.includes('/product/'));
 
 const BROCHURE_PAGES = Array.from({ length: 17 }, (_, i) => i + 1);
 const brochureImgUrl = (page) =>
@@ -44,6 +51,8 @@ export default function Home() {
   const [heroIndex, setHeroIndex] = useState(0);
   const [igIndex, setIgIndex] = useState(0);
   const [popularIndex, setPopularIndex] = useState(0);
+  const [gravyIdx, setGravyIdx] = useState(0);
+  const [gravyPaused, setGravyPaused] = useState(false);
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSent, setNewsletterSent] = useState(false);
@@ -69,6 +78,14 @@ export default function Home() {
     }, 6500);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (gravyPaused || gravyPouches.length === 0) return;
+    const timer = setInterval(() => {
+      setGravyIdx((prev) => (prev + 1) % gravyPouches.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [gravyPaused]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -906,6 +923,199 @@ export default function Home() {
             </div>
           </Container>
         </section>
+
+        {/* 8B. Interactive Auto-Sliding Gravy Pouch Showcase */}
+        {gravyPouches.length > 0 && (() => {
+          const activeGravy = gravyPouches[gravyIdx] || gravyPouches[0];
+          return (
+            <section
+              className="relative overflow-hidden border-t border-[#f0f0f0] bg-white py-16 lg:py-24"
+              onMouseEnter={() => setGravyPaused(true)}
+              onMouseLeave={() => setGravyPaused(false)}
+            >
+              <Container>
+                <div className="mb-12 text-center">
+                  <p className="font-cursive text-[18px] font-medium text-[#741B20]">
+                    Ready-to-Cook Gravy Range
+                  </p>
+                  <h2 className="mt-1 text-2xl font-semibold tracking-[-0.015em] text-[#27272f] sm:text-3xl lg:text-[34px]">
+                    {activeGravy.name}
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-xl text-[14px] text-[#5e5e5e]">
+                    {activeGravy.cuisine} &middot; {activeGravy.formatType} &middot; {activeGravy.dietary}
+                  </p>
+                </div>
+
+                {/* Radial 3-Column Layout: Left Callouts | Center Pouch | Right Callouts */}
+                <div className="relative mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-4">
+                  {/* Left 2 Callouts (Uniform #741B20 Circles + PNGs, Radial Arc Placement) */}
+                  <div className="order-2 space-y-12 lg:order-1 lg:col-span-4">
+                    <div
+                      onClick={() => setGravyIdx(0)}
+                      className="group flex cursor-pointer items-center gap-4 lg:translate-x-4 lg:flex-row-reverse lg:text-right"
+                    >
+                      <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#741B20] p-2.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <img
+                          src="/images/product/12.png"
+                          alt="Classic Makhani Gravy"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                      <div key={`flavour-${activeGravy.id}`} className="fv-pouch-enter">
+                        <h3 className="text-[16px] font-semibold text-[#27272f]">
+                          Flavour Profile
+                        </h3>
+                        <p className="mt-1 text-[13.5px] leading-[1.6] text-[#5e5e5e]">
+                          {activeGravy.overview}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => setGravyIdx(1)}
+                      className="group flex cursor-pointer items-center gap-4 lg:flex-row-reverse lg:text-right"
+                    >
+                      <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#741B20] p-2.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <img
+                          src="/images/product/10.png"
+                          alt="Bhuna Gravy"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                      <div key={`shelf-${activeGravy.id}`} className="fv-pouch-enter">
+                        <h3 className="text-[16px] font-semibold text-[#27272f]">
+                          Retort Shelf Life
+                        </h3>
+                        <p className="mt-1 text-[13.5px] leading-[1.6] text-[#5e5e5e]">
+                          {activeGravy.shelfLife}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Center Auto-Sliding Gravy Pouch + 3 Concentric Orbital Rings */}
+                  <div className="relative order-1 flex flex-col items-center justify-center py-6 lg:order-2 lg:col-span-4">
+                    <div className="fv-ring-pulse pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-[#B69A63]/20 sm:h-[380px] sm:w-[380px]" />
+                    <div className="fv-ring-pulse pointer-events-none absolute h-[250px] w-[250px] rounded-full border border-[#B69A63]/25 sm:h-[300px] sm:w-[300px]" />
+                    <div className="pointer-events-none absolute h-[190px] w-[190px] rounded-full border border-[#B69A63]/30 sm:h-[220px] sm:w-[220px]" />
+
+                    <div className="relative z-10 flex items-center justify-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGravyIdx((prev) => (prev - 1 + gravyPouches.length) % gravyPouches.length)
+                        }
+                        aria-label="Previous gravy pouch"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e5e0d8] bg-white text-[#27272f] shadow-sm transition-colors hover:border-[#741B20] hover:bg-[#741B20] hover:text-white cursor-pointer"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+
+                      <Link
+                        to={`/products/${activeGravy.id}`}
+                        className="mx-2 block w-[210px] sm:w-[240px]"
+                      >
+                        <img
+                          key={activeGravy.id}
+                          src={activeGravy.image}
+                          alt={activeGravy.name}
+                          className="fv-pouch-enter h-[270px] w-full object-contain drop-shadow-xl transition-transform duration-300 hover:scale-105 sm:h-[310px]"
+                        />
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setGravyIdx((prev) => (prev + 1) % gravyPouches.length)
+                        }
+                        aria-label="Next gravy pouch"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e5e0d8] bg-white text-[#27272f] shadow-sm transition-colors hover:border-[#741B20] hover:bg-[#741B20] hover:text-white cursor-pointer"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <Link
+                      to={`/products/${activeGravy.id}`}
+                      className="relative z-10 mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#741B20] hover:underline"
+                    >
+                      View Product Details
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  {/* Right 2 Callouts (Uniform #741B20 Circles + PNGs, Radial Arc Placement) */}
+                  <div className="order-3 space-y-12 lg:col-span-4">
+                    <div
+                      onClick={() => setGravyIdx(2)}
+                      className="group flex cursor-pointer items-center gap-4 lg:-translate-x-4"
+                    >
+                      <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#741B20] p-2.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <img
+                          src="/images/product/14.png"
+                          alt="Classic Yellow Gravy"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                      <div key={`apps-${activeGravy.id}`} className="fv-pouch-enter">
+                        <h3 className="text-[16px] font-semibold text-[#27272f]">
+                          Culinary Applications
+                        </h3>
+                        <p className="mt-1 text-[13.5px] leading-[1.6] text-[#5e5e5e]">
+                          {activeGravy.applications.slice(0, 3).join(', ')}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => setGravyIdx(3)}
+                      className="group flex cursor-pointer items-center gap-4"
+                    >
+                      <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#741B20] p-2.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <img
+                          src="/images/product/9.png"
+                          alt="Palak Gravy"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                        />
+                      </div>
+                      <div key={`pack-${activeGravy.id}`} className="fv-pouch-enter">
+                        <h3 className="text-[16px] font-semibold text-[#27272f]">
+                          Packaging Format
+                        </h3>
+                        <p className="mt-1 text-[13.5px] leading-[1.6] text-[#5e5e5e]">
+                          {activeGravy.packagingFormat}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Thumbnail Strip for All 8 Gravy Pouches */}
+                <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+                  {gravyPouches.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setGravyIdx(idx)}
+                      className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-all cursor-pointer ${
+                        gravyIdx === idx
+                          ? 'border-[#741B20] bg-[#741B20] text-white shadow-sm'
+                          : 'border-[#e5e0d8] bg-white text-[#27272f] hover:border-[#B69A63]'
+                      }`}
+                    >
+                      <img
+                        src={item.image}
+                        alt=""
+                        className="h-6 w-6 rounded-full bg-white object-contain p-0.5"
+                      />
+                      <span>{item.name.replace(' Gravy', '')}</span>
+                    </button>
+                  ))}
+                </div>
+              </Container>
+            </section>
+          );
+        })()}
 
         {/* 9. Popular Recipe Section (Horizontal Multi-Card Carousel, #111111 hover darken) */}
         <section className="bg-white py-14">
