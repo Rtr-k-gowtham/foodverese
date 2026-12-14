@@ -70,7 +70,7 @@ export default function EnquiryForm({
 
   if (prepared) {
     return (
-      <div className="border border-[#B69A63] bg-[#F7F5F0] p-6">
+      <div className="border border-[#B69A63] bg-white p-6">
         <div className="flex items-start gap-3">
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#741B20]" />
           <div>

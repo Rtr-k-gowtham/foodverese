@@ -18,7 +18,7 @@ export default function CertificationStrip() {
   return (
     <section
       aria-label="Certifications and quality standards"
-      className="relative overflow-hidden border-t border-[#e5e0d8] bg-[#f7f7f7] py-6 sm:py-7"
+      className="relative overflow-hidden border-t border-[#efefef] bg-white py-6 sm:py-7"
     >
       <div className="mb-4 text-center">
         <span className="text-[11px] font-semibold uppercase tracking-[2.4px] text-[#5e5e5e]">
@@ -30,11 +30,11 @@ export default function CertificationStrip() {
         {/* Soft edge fade masks */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#f7f7f7] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent sm:w-24"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#f7f7f7] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent sm:w-24"
         />
 
         <div className="fv-marquee-track">

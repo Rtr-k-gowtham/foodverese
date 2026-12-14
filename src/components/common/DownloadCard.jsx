@@ -13,7 +13,7 @@ export default function DownloadCard({ item }) {
   return (
     <div className="flex flex-col justify-between border border-[#E5E0D8] bg-white p-6">
       <div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-[3px] bg-[#F7F5F0] text-[#741B20]">
+        <div className="flex h-10 w-10 items-center justify-center rounded-[3px] border border-[#E5E0D8] bg-white text-[#741B20]">
           <FileText className="h-5 w-5" strokeWidth={1.7} />
         </div>
         <h3 className="mt-4 text-[16px] font-semibold text-[#292725]">{item.title}</h3>

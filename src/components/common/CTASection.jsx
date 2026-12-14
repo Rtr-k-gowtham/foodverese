@@ -17,7 +17,7 @@ export default function CTASection({
   const isDark = variant === 'maroon';
 
   return (
-    <section className={isDark ? 'bg-[#27272f] py-16 text-white' : 'bg-[#f1f2f6] py-16'}>
+    <section className={isDark ? 'bg-[#27272f] py-16 text-white' : 'border-t border-[#efefef] bg-white py-16'}>
       <Container>
         <div
           className={`flex flex-col items-start justify-between gap-6 p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12 ${

@@ -15,7 +15,7 @@ import { manufacturingPageData } from '../data/pagesData';
  */
 export default function ManufacturingQuality() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#292725]">
+    <div className="min-h-screen bg-white text-[#292725]">
       <Header />
 
       <main>
@@ -54,7 +54,7 @@ export default function ManufacturingQuality() {
         </section>
 
         {/* 03. Backend Food System Design */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section className="border-y border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -104,7 +104,7 @@ export default function ManufacturingQuality() {
                 </p>
               </div>
               <div className="lg:col-span-6">
-                <div className="border border-[#E5E0D8] bg-[#F7F5F0] p-2.5">
+                <div className="border border-[#E5E0D8] bg-white p-2.5">
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
                       src="/images/retort-manufacturing.jpg"
@@ -120,7 +120,7 @@ export default function ManufacturingQuality() {
         </section>
 
         {/* 05. Five-Step Manufacturing Process */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section className="border-y border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <SectionHeading
               label="Process Workflow"
@@ -136,7 +136,7 @@ export default function ManufacturingQuality() {
         {/* 06. Custom Product Development */}
         <section className="bg-white py-16 lg:py-20">
           <Container>
-            <div className="border border-[#E5E0D8] bg-[#F7F5F0] p-8 sm:p-10">
+            <div className="border border-[#E5E0D8] bg-white p-8 sm:p-10">
               <SectionHeading
                 label="R&D & Formulation"
                 title="Custom Product Development"
@@ -167,7 +167,7 @@ export default function ManufacturingQuality() {
         </section>
 
         {/* 08. Food Safety & Certifications */}
-        <section className="border-t border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section className="border-t border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <SectionHeading
               label="Verified Standards"
@@ -201,7 +201,6 @@ export default function ManufacturingQuality() {
           description="Schedule a technical discussion with our Nagpur plant team regarding custom formulations, trials, and production capacity."
           primaryButton={{ label: 'Contact Manufacturing Team', to: '/contact' }}
           secondaryButton={{ label: 'Explore Private Label', to: '/private-label' }}
-          variant="maroon"
         />
       </main>
 

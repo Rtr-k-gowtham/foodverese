@@ -6,14 +6,26 @@ import ProductDetail from './pages/ProductDetail';
 import About from './pages/About';
 import ManufacturingQuality from './pages/ManufacturingQuality';
 import IndustrySolutions from './pages/IndustrySolutions';
+import SolutionDetail from './pages/SolutionDetail';
 import PrivateLabel from './pages/PrivateLabel';
 import Contact from './pages/Contact';
+import ArticleDetail from './pages/ArticleDetail';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const id = hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -31,8 +43,10 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/manufacturing-quality" element={<ManufacturingQuality />} />
         <Route path="/industry-solutions" element={<IndustrySolutions />} />
+        <Route path="/industry-solutions/:solutionId" element={<SolutionDetail />} />
         <Route path="/private-label" element={<PrivateLabel />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/articles/:articleId" element={<ArticleDetail />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

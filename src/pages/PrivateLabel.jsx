@@ -13,7 +13,7 @@ import { privateLabelData } from '../data/pagesData';
  */
 export default function PrivateLabel() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#292725]">
+    <div className="min-h-screen bg-white text-[#292725]">
       <Header />
 
       <main>
@@ -38,7 +38,7 @@ export default function PrivateLabel() {
                 />
               </div>
               <div className="lg:col-span-5">
-                <div className="border border-[#E5E0D8] bg-[#F7F5F0] p-2">
+                <div className="border border-[#E5E0D8] bg-white p-2">
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
                       src="/images/retort-manufacturing.jpg"
@@ -53,7 +53,7 @@ export default function PrivateLabel() {
         </section>
 
         {/* 03. Core Capabilities */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section className="border-y border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <SectionHeading
               label="Core Capabilities"
@@ -113,7 +113,7 @@ export default function PrivateLabel() {
         </section>
 
         {/* 07. Who Can Partner With Us? */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-14">
+        <section className="border-y border-[#E5E0D8] bg-white py-14">
           <Container>
             <SectionHeading
               label="Ideal Partners"

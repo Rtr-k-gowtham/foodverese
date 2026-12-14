@@ -321,7 +321,7 @@ export const culinaryInsights = [
       'Calibrated autoclave sterilization inside high-barrier multi-layer aluminum pouches eliminates pathogens while locking in slow-cooked spice aroma, colour, and culinary texture at ambient room temperature.',
     image: '/images/retort-manufacturing.jpg',
     imageAlt: 'Foodverse Global stainless steel retort manufacturing unit',
-    to: '/manufacturing-quality',
+    to: '/articles/insight-retort',
   },
   {
     id: 'insight-kitchen',
@@ -332,7 +332,7 @@ export const culinaryInsights = [
       'Replace hours of onion peeling, tomato simmering, and masala grinding with batch-consistent base gravies—cutting ticket turnaround times and preserving identical flavour across every outlet.',
     image: '/images/about-kitchen.jpg',
     imageAlt: 'Foodverse Global commercial kitchen preparation',
-    to: '/industry-solutions',
+    to: '/articles/insight-kitchen',
   },
 ];
 
@@ -412,7 +412,7 @@ export const industryShowcaseGrid = [
     description:
       'Consistent banquet, room-service, and multi-cuisine kitchen execution across properties with zero cold-chain strain.',
     image: '/images/hero-culinary.jpg',
-    to: '/industry-solutions',
+    to: '/industry-solutions/hotels-resorts',
   },
   {
     id: 'grid-restaurants',
@@ -422,7 +422,7 @@ export const industryShowcaseGrid = [
     description:
       'Reduced prep labour and faster ticket times while maintaining chef-grade regional flavour on every plate.',
     image: '/images/cat-gravies.jpg',
-    to: '/industry-solutions',
+    to: '/industry-solutions/restaurants',
   },
   {
     id: 'grid-qsr',
@@ -432,7 +432,7 @@ export const industryShowcaseGrid = [
     description:
       'Standardised gravy and sauce bases built for multi-outlet consistency and rapid delivery-kitchen scaling.',
     image: '/images/cat-biryani.jpg',
-    to: '/industry-solutions',
+    to: '/industry-solutions/qsr-cloud-kitchens',
   },
   {
     id: 'grid-catering',
@@ -442,7 +442,7 @@ export const industryShowcaseGrid = [
     description:
       'High-volume institutional packs engineered for predictable portion yield, dietary compliance, and minimal wastage.',
     image: '/images/cat-rte.jpg',
-    to: '/industry-solutions',
+    to: '/industry-solutions/catering-institutions',
   },
   {
     id: 'grid-central',
@@ -452,7 +452,7 @@ export const industryShowcaseGrid = [
     description:
       'Concentrated bases and ambient pouches that simplify hub-and-spoke food distribution across cities.',
     image: '/images/cat-sauces.jpg',
-    to: '/industry-solutions',
+    to: '/industry-solutions/central-kitchens',
   },
   {
     id: 'grid-fmcg',
@@ -462,7 +462,7 @@ export const industryShowcaseGrid = [
     description:
       'Shelf-stable Ready-to-Eat meals and cooking gravies ready for modern trade, retail shelves, and export markets.',
     image: '/images/cat-sweets.jpg',
-    to: '/private-label',
+    to: '/industry-solutions/fmcg-retail-brands',
   },
 ];
 

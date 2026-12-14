@@ -145,7 +145,7 @@ export default function About() {
         </section>
 
         {/* 04. Vision & Mission + Manufacturing Philosophy */}
-        <section className="border-b border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section id="vision-mission" className="scroll-mt-24 border-b border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="border border-[#E5E0D8] bg-white p-8">
@@ -195,7 +195,7 @@ export default function About() {
         </section>
 
         {/* 05. Partner Perspectives / Testimonial Carousel */}
-        <section className="border-t border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section id="partner-perspectives" className="scroll-mt-24 border-t border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <div className="mx-auto max-w-3xl text-center">
               <p className="font-cursive text-[17px] font-medium text-[#741B20]">

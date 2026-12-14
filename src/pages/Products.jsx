@@ -187,7 +187,7 @@ export default function Products() {
                       )}
                     </div>
 
-                    <span className="rounded-full border border-[#efefef] bg-[#f9f9f9] px-4 py-1.5 text-[12.5px] font-medium text-[#5e5e5e]">
+                    <span className="rounded-full border border-[#efefef] bg-white px-4 py-1.5 text-[12.5px] font-medium text-[#5e5e5e]">
                       {filteredProducts.length} {filteredProducts.length === 1 ? 'Product' : 'Products'}
                     </span>
                   </div>

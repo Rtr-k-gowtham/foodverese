@@ -24,6 +24,7 @@ import SectionTitleTwo from '../components/common/SectionTitleTwo';
 import ImageHoverOverlay from '../components/common/ImageHoverOverlay';
 import PostMetaRow from '../components/common/PostMetaRow';
 import ScrollToTopButton from '../components/common/ScrollToTopButton';
+import SolutionsGrid from '../components/common/SolutionsGrid';
 import {
   aboutContent,
   companyContact,
@@ -291,8 +292,8 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 3. Fluid Section Two (#f1f2f6 bg, #e8e8e8 watermark, #de9190 btn-style-two) */}
-        <section className="relative overflow-hidden bg-[#f1f2f6]">
+        {/* 3. Fluid Section Two (white bg, #e8e8e8 watermark, #de9190 btn-style-two) */}
+        <section className="relative overflow-hidden border-y border-[#efefef] bg-white">
           <div
             aria-hidden="true"
             className="font-cursive pointer-events-none absolute bottom-16 left-4 z-0 select-none text-[120px] leading-none text-[#e8e8e8] opacity-50 sm:text-[180px] lg:text-[240px]"
@@ -577,7 +578,7 @@ export default function Home() {
         </section>
 
         {/* 6. News Section Two (3-Column Editorial Spotlight Grid — Our Food Portfolio) */}
-        <section id="product-categories" className="bg-white pb-6">
+        <section id="product-categories" className="scroll-mt-24 bg-white pb-6">
           <Container>
             <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <SectionTitleTwo eyebrow="category portfolio" title="Our Food Portfolio" />
@@ -768,14 +769,14 @@ export default function Home() {
 
         {/* 7. Video Section (.video-section: upper 550px backdrop, 770px video box, 90px ripple play btn) */}
         <section className="relative overflow-hidden bg-white pb-16 pt-28 lg:pb-20 lg:pt-36">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden bg-[#f1f2f6]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden bg-white">
             <img
               src="/images/retort-manufacturing.jpg"
               alt=""
               className="h-full w-full object-cover opacity-20"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#f1f2f6]/40 via-[#f1f2f6]/70 to-white" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/75 to-white" />
           </div>
 
           <Container className="relative z-10">
@@ -929,7 +930,8 @@ export default function Home() {
           const activeGravy = gravyPouches[gravyIdx] || gravyPouches[0];
           return (
             <section
-              className="relative overflow-hidden border-t border-[#f0f0f0] bg-white py-16 lg:py-24"
+              id="gravy-showcase"
+              className="relative scroll-mt-24 overflow-hidden border-t border-[#f0f0f0] bg-white py-16 lg:py-24"
               onMouseEnter={() => setGravyPaused(true)}
               onMouseLeave={() => setGravyPaused(false)}
             >
@@ -1185,8 +1187,28 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 10. News Section Three (3x2 Grid of Industry & B2B Solutions) */}
-        <section id="industry-solutions" className="bg-white pb-20 pt-4">
+        {/* 10A. Core Food Solutions (Brochure 2x2 Grid) */}
+        <section id="solutions" className="scroll-mt-24 border-t border-[#efefef] bg-white py-16 lg:py-20">
+          <Container>
+            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <SectionTitleTwo
+                eyebrow="a world of cuisines"
+                title="One Food Solutions Partner"
+              />
+              <Link
+                to="/industry-solutions"
+                className="inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#de9190] hover:text-[#91ad41] hover:underline"
+              >
+                Explore All Solutions
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <SolutionsGrid />
+          </Container>
+        </section>
+
+        {/* 10B. News Section Three (3x2 Grid of Industry & B2B Solutions) */}
+        <section id="industry-solutions" className="scroll-mt-24 bg-white pb-20 pt-4">
           <Container>
             <SectionTitleTwo
               eyebrow="b2b sectors"

@@ -39,7 +39,7 @@ export default function ProductFilters({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search products, gravies, dishes..."
             aria-label="Search products"
-            className="w-full rounded-[3px] border border-[#E5E0D8] bg-[#F7F5F0]/50 py-2 pl-9 pr-3 text-[13.5px] text-[#292725] focus:border-[#741B20] focus:bg-white focus:outline-none"
+            className="w-full rounded-[3px] border border-[#E5E0D8] bg-white py-2 pl-9 pr-3 text-[13.5px] text-[#292725] focus:border-[#741B20] focus:bg-white focus:outline-none"
           />
         </div>
 

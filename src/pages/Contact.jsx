@@ -16,7 +16,7 @@ import { contactResourcesData } from '../data/pagesData';
  */
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#292725]">
+    <div className="min-h-screen bg-white text-[#292725]">
       <Header />
 
       <main>
@@ -116,7 +116,7 @@ export default function Contact() {
                 </div>
 
                 {/* Embedded Location Map (Nagpur) */}
-                <div className="overflow-hidden border border-[#E5E0D8] bg-[#F7F5F0]">
+                <div className="overflow-hidden border border-[#E5E0D8] bg-white">
                   <iframe
                     title="Foodverse Global Nagpur Location"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=78.98%2C20.88%2C79.16%2C21.18&layer=mapnik"
@@ -144,7 +144,7 @@ export default function Contact() {
         </section>
 
         {/* 03. Brochures & Downloads */}
-        <section className="border-y border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+        <section id="downloads" className="scroll-mt-24 border-y border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <SectionHeading
               label="Resource Centre"
@@ -160,7 +160,7 @@ export default function Contact() {
         </section>
 
         {/* 04. Industry Articles & Insights */}
-        <section className="bg-white py-16 lg:py-20">
+        <section id="articles" className="scroll-mt-24 bg-white py-16 lg:py-20">
           <Container>
             <SectionHeading
               label="Insights"

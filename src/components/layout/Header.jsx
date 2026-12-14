@@ -5,11 +5,32 @@ import Container from '../common/Container';
 import { companyContact } from '../../data/homeData';
 
 const navLinks = [
-  { label: 'HOME', to: '/' },
-  { label: 'ABOUT US', to: '/about' },
+  {
+    label: 'HOME',
+    to: '/',
+    children: [
+      { label: 'Home Overview', to: '/' },
+      { label: 'Our Food Portfolio', to: '/#product-categories' },
+      { label: 'Gravy Pouch Showcase', to: '/#gravy-showcase' },
+      { label: 'Food Solutions', to: '/#solutions' },
+      { label: 'B2B Sectors', to: '/#industry-solutions' },
+    ],
+  },
+  {
+    label: 'ABOUT US',
+    to: '/about',
+    matchPaths: ['/about', '/manufacturing-quality'],
+    children: [
+      { label: 'Our Story & History', to: '/about' },
+      { label: 'Vision & Mission', to: '/about#vision-mission' },
+      { label: 'Partner Perspectives', to: '/about#partner-perspectives' },
+      { label: 'Manufacturing & Quality', to: '/manufacturing-quality' },
+    ],
+  },
   {
     label: 'PRODUCTS',
     to: '/products',
+    matchPaths: ['/products'],
     children: [
       { label: 'All Categories', to: '/products' },
       { label: 'Ready-to-Cook Gravies', to: '/products?category=ready-to-cook-gravies' },
@@ -22,8 +43,29 @@ const navLinks = [
       { label: 'Sweets & Premixes', to: '/products?category=sweets-and-premixes' },
     ],
   },
-  { label: 'SOLUTIONS', to: '/industry-solutions' },
-  { label: 'CONTACT', to: '/contact' },
+  {
+    label: 'SOLUTIONS',
+    to: '/industry-solutions',
+    matchPaths: ['/industry-solutions', '/private-label'],
+    children: [
+      { label: 'All Solutions', to: '/industry-solutions' },
+      { label: 'International Culinary Diversity', to: '/industry-solutions/international-culinary-diversity' },
+      { label: 'HoReCa, QSRs & Professional Kitchens', to: '/industry-solutions/horeca-qsr-kitchens' },
+      { label: 'Private Label Manufacturing', to: '/private-label' },
+      { label: 'Global Manufacturing Partnerships', to: '/industry-solutions/global-food-manufacturing-partnerships' },
+      { label: 'Manufacturing & Quality', to: '/manufacturing-quality' },
+    ],
+  },
+  {
+    label: 'CONTACT',
+    to: '/contact',
+    matchPaths: ['/contact'],
+    children: [
+      { label: 'Contact & Business Enquiry', to: '/contact' },
+      { label: 'Brochures & Downloads', to: '/contact#downloads' },
+      { label: 'Industry Articles & Insights', to: '/contact#articles' },
+    ],
+  },
 ];
 
 const socialLinks = [
@@ -72,8 +114,8 @@ const socialLinks = [
  */
 export default function Header({ onOpenQuote }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileExpanded, setMobileExpanded] = useState(null);
   const [searchPopupOpen, setSearchPopupOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -111,8 +153,17 @@ export default function Header({ onOpenQuote }) {
 
   const handleNavClick = () => {
     setMobileOpen(false);
-    setDropdownOpen(false);
+    setOpenDropdown(null);
+    setMobileExpanded(null);
     setSidebarOpen(false);
+  };
+
+  const isNavActive = (item) => {
+    if (item.to === '/') return location.pathname === '/';
+    if (item.matchPaths) {
+      return item.matchPaths.some((p) => location.pathname.startsWith(p));
+    }
+    return location.pathname.startsWith(item.to);
   };
 
   const submitSearch = (query) => {
@@ -299,14 +350,15 @@ export default function Header({ onOpenQuote }) {
                 aria-label="Primary navigation"
               >
                 {navLinks.map((item) => {
-                  const isProductsActive = location.pathname.startsWith('/products');
+                  const isActive = isNavActive(item);
+                  const isOpen = openDropdown === item.label;
 
                   return item.children ? (
                     <div
                       key={item.label}
                       className="group relative flex h-[62px] items-center"
-                      onMouseEnter={() => setDropdownOpen(true)}
-                      onMouseLeave={() => setDropdownOpen(false)}
+                      onMouseEnter={() => setOpenDropdown(item.label)}
+                      onMouseLeave={() => setOpenDropdown((prev) => (prev === item.label ? null : prev))}
                     >
                       <div className="relative flex items-center gap-1 py-2">
                         <Link
@@ -315,7 +367,7 @@ export default function Header({ onOpenQuote }) {
                           className={`whitespace-nowrap font-normal uppercase transition-all duration-300 ${
                             scrolled ? 'text-[12.5px] tracking-[2px]' : 'text-[14px] tracking-[3px]'
                           } ${
-                            isProductsActive
+                            isActive
                               ? 'text-[#de9190]'
                               : 'text-[#27272f] hover:text-[#111111]'
                           }`}
@@ -324,36 +376,36 @@ export default function Header({ onOpenQuote }) {
                         </Link>
                         <button
                           type="button"
-                          onClick={() => setDropdownOpen((prev) => !prev)}
+                          onClick={() => setOpenDropdown((prev) => (prev === item.label ? null : item.label))}
                           className={`p-0.5 transition-colors cursor-pointer ${
-                            isProductsActive
+                            isActive
                               ? 'text-[#de9190]'
                               : 'text-[#27272f] hover:text-[#de9190]'
                           }`}
-                          aria-label="Toggle Products category menu"
-                          aria-expanded={dropdownOpen}
+                          aria-label={`Toggle ${item.label} menu`}
+                          aria-expanded={isOpen}
                         >
                           <ChevronDown
                             className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                              dropdownOpen ? 'rotate-180 text-[#de9190]' : ''
+                              isOpen ? 'rotate-180 text-[#de9190]' : ''
                             }`}
                           />
                         </button>
                         <span
                           className={`absolute bottom-0 left-0 h-[2px] bg-[#de9190] transition-all duration-300 ${
-                            isProductsActive ? 'w-1/2 opacity-100' : 'w-0 opacity-0 group-hover:w-1/2 group-hover:opacity-100'
+                            isActive ? 'w-1/2 opacity-100' : 'w-0 opacity-0 group-hover:w-1/2 group-hover:opacity-100'
                           }`}
                         />
                       </div>
 
-                      {dropdownOpen && (
-                        <div className="absolute left-0 top-full z-50 w-64 bg-white py-3 shadow-[0_0_10px_rgba(0,0,0,0.10)]">
+                      {isOpen && (
+                        <div className="absolute left-0 top-full z-50 w-72 bg-white py-3 shadow-[0_0_10px_rgba(0,0,0,0.10)]">
                           {item.children.map((child) => (
                             <Link
                               key={child.label}
                               to={child.to}
                               onClick={handleNavClick}
-                              className="group/item relative flex items-center border-b border-[#f9f9f9] px-5 py-2.5 text-[14px] font-medium text-[#27272f] transition-all duration-300 last:border-b-0 hover:pl-7 hover:text-[#de9190]"
+                              className="group/item relative flex items-center border-b border-[#f9f9f9] px-5 py-2.5 text-[13.5px] font-medium text-[#27272f] transition-all duration-300 last:border-b-0 hover:pl-7 hover:text-[#de9190]"
                             >
                               <span className="absolute left-3 text-[10px] text-[#de9190] opacity-0 transition-opacity group-hover/item:opacity-100">
                                 //
@@ -370,11 +422,11 @@ export default function Header({ onOpenQuote }) {
                       to={item.to}
                       end={item.to === '/'}
                       onClick={handleNavClick}
-                      className={({ isActive }) =>
+                      className={({ isActive: navActive }) =>
                         `group relative whitespace-nowrap py-2 font-normal uppercase transition-all duration-300 ${
                           scrolled ? 'text-[12.5px] tracking-[2px]' : 'text-[14px] tracking-[3px]'
                         } ${
-                          isActive
+                          navActive
                             ? scrolled
                               ? 'text-[#de9190]'
                               : 'text-[#111111]'
@@ -382,12 +434,12 @@ export default function Header({ onOpenQuote }) {
                         }`
                       }
                     >
-                      {({ isActive }) => (
+                      {({ isActive: navActive }) => (
                         <>
                           {item.label}
                           <span
                             className={`absolute bottom-0 left-0 h-[2px] bg-[#de9190] transition-all duration-300 ${
-                              isActive
+                              navActive
                                 ? 'w-1/2 opacity-100'
                                 : 'w-0 opacity-0 group-hover:w-1/2 group-hover:opacity-100'
                             }`}
@@ -456,36 +508,39 @@ export default function Header({ onOpenQuote }) {
           <div className="border-b border-[#efefef] bg-white lg:hidden">
             <Container className="py-4">
               <nav className="flex flex-col divide-y divide-[#efefef]" aria-label="Mobile navigation">
-                {navLinks.map((item) =>
-                  item.children ? (
+                {navLinks.map((item) => {
+                  const isActive = isNavActive(item);
+                  const isExpanded = mobileExpanded === item.label;
+
+                  return item.children ? (
                     <div key={item.label} className="py-2.5">
                       <div className="flex items-center justify-between">
                         <Link
                           to={item.to}
                           onClick={handleNavClick}
                           className={`text-[13px] font-medium uppercase tracking-[2px] ${
-                            location.pathname.startsWith('/products')
-                              ? 'text-[#de9190]'
-                              : 'text-[#27272f]'
+                            isActive ? 'text-[#de9190]' : 'text-[#27272f]'
                           }`}
                         >
                           {item.label}
                         </Link>
                         <button
                           type="button"
-                          onClick={() => setMobileProductsOpen((prev) => !prev)}
+                          onClick={() =>
+                            setMobileExpanded((prev) => (prev === item.label ? null : item.label))
+                          }
                           className="p-1 text-[#27272f] cursor-pointer"
-                          aria-label="Expand product categories"
-                          aria-expanded={mobileProductsOpen}
+                          aria-label={`Expand ${item.label} menu`}
+                          aria-expanded={isExpanded}
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${
-                              mobileProductsOpen ? 'rotate-180 text-[#de9190]' : ''
+                              isExpanded ? 'rotate-180 text-[#de9190]' : ''
                             }`}
                           />
                         </button>
                       </div>
-                      {mobileProductsOpen && (
+                      {isExpanded && (
                         <div className="mt-2 ml-3 space-y-1 border-l border-[#efefef] pl-3">
                           {item.children.map((child) => (
                             <Link
@@ -506,16 +561,16 @@ export default function Header({ onOpenQuote }) {
                       to={item.to}
                       end={item.to === '/'}
                       onClick={handleNavClick}
-                      className={({ isActive }) =>
+                      className={({ isActive: navActive }) =>
                         `py-3 text-[13px] font-medium uppercase tracking-[2px] ${
-                          isActive ? 'text-[#de9190]' : 'text-[#27272f]'
+                          navActive ? 'text-[#de9190]' : 'text-[#27272f]'
                         }`
                       }
                     >
                       {item.label}
                     </NavLink>
-                  )
-                )}
+                  );
+                })}
 
                 {/* Mobile Social Media Row */}
                 <div className="flex items-center gap-5 pt-4">

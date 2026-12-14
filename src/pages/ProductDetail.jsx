@@ -97,7 +97,7 @@ export default function ProductDetail() {
                       onClick={() => setActiveImg(idx)}
                       className={`flex items-center gap-2.5 border p-2 text-left transition-colors cursor-pointer ${
                         activeImg === idx
-                          ? 'border-[#741B20] bg-[#F7F5F0]/60'
+                          ? 'border-[#741B20] bg-white'
                           : 'border-[#E5E0D8] bg-white hover:border-[#B69A63]'
                       }`}
                     >
@@ -197,7 +197,7 @@ export default function ProductDetail() {
 
                 {/* Technical Specifications Table */}
                 <div className="mt-7 border border-[#E5E0D8] bg-white">
-                  <div className="border-b border-[#E5E0D8] bg-[#F7F5F0]/60 px-4 py-2.5">
+                  <div className="border-b border-[#E5E0D8] bg-white px-4 py-2.5">
                     <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#741B20]">
                       Technical Specifications
                     </h3>
@@ -238,7 +238,7 @@ export default function ProductDetail() {
         </section>
 
         {/* Related Products */}
-        <section className="border-t border-[#E5E0D8] bg-[#F7F5F0] py-14 lg:py-16">
+        <section className="border-t border-[#E5E0D8] bg-white py-14 lg:py-16">
           <Container>
             <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>

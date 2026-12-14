@@ -50,7 +50,7 @@ export default function ProductShowcase({ product, onEnquire }) {
                 onClick={() => setActiveImg(idx)}
                 className={`flex items-center gap-2.5 border p-1.5 text-left transition-colors cursor-pointer ${
                   activeImg === idx
-                    ? 'border-[#741B20] bg-[#F7F5F0]'
+                    ? 'border-[#741B20] bg-white'
                     : 'border-[#E5E0D8] bg-white hover:border-[#B69A63]'
                 }`}
               >
@@ -72,7 +72,7 @@ export default function ProductShowcase({ product, onEnquire }) {
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="border border-[#B69A63]/60 bg-[#F7F5F0] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#741B20]">
+              <span className="border border-[#B69A63]/60 bg-white px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#741B20]">
                 {product.categoryName}
               </span>
               <span className="border border-[#E5E0D8] px-2 py-0.5 text-[11px] font-medium text-[#38651C]">
@@ -115,7 +115,7 @@ export default function ProductShowcase({ product, onEnquire }) {
                 {product.applications.map((app) => (
                   <span
                     key={app}
-                    className="border border-[#E5E0D8] bg-[#F7F5F0] px-2.5 py-1 text-[12px] text-[#292725]"
+                    className="border border-[#E5E0D8] bg-white px-2.5 py-1 text-[12px] text-[#292725]"
                   >
                     {app}
                   </span>

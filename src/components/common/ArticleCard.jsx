@@ -30,7 +30,7 @@ export default function ArticleCard({ article }) {
         </div>
         <div className="mt-4 border-t border-[#E5E0D8] pt-3">
           <Link
-            to="/manufacturing-quality"
+            to={`/articles/${article.id}`}
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#741B20] hover:underline"
           >
             Read More
