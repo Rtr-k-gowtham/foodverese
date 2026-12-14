@@ -11,7 +11,7 @@ const navLinks = [
     label: 'PRODUCTS',
     to: '/products',
     children: [
-      { label: 'All Products', to: '/products' },
+      { label: 'All Categories', to: '/products' },
       { label: 'Ready-to-Cook Gravies', to: '/products?category=ready-to-cook-gravies' },
       { label: 'Regional Gravies', to: '/products?category=regional-gravies' },
       { label: 'Heat & Eat', to: '/products?category=heat-and-eat' },
@@ -22,9 +22,7 @@ const navLinks = [
       { label: 'Sweets & Premixes', to: '/products?category=sweets-and-premixes' },
     ],
   },
-  { label: 'MANUFACTURING', to: '/manufacturing-quality' },
-  { label: 'B2B SOLUTIONS', to: '/industry-solutions' },
-  { label: 'PRIVATE LABEL', to: '/private-label' },
+  { label: 'SOLUTIONS', to: '/industry-solutions' },
   { label: 'CONTACT', to: '/contact' },
 ];
 
