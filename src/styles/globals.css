@@ -50,6 +50,26 @@
   }
 }
 
+@keyframes fvMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.fv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fvMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.fv-marquee-wrapper:hover .fv-marquee-track {
+  animation-play-state: paused;
+}
+
 @keyframes fvRipple {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
@@ -170,7 +190,8 @@
   .fv-ring-pulse,
   .fv-ripple,
   .fv-ripple::before,
-  .fv-ripple::after {
+  .fv-ripple::after,
+  .fv-marquee-track {
     animation: none;
   }
 }

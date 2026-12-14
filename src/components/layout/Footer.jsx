@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone, Globe } from 'lucide-react';
 import Container from '../common/Container';
+import CertificationStrip from './CertificationStrip';
 import { companyContact, navigationItems, productCategories } from '../../data/homeData';
 
 /**
@@ -9,7 +10,9 @@ import { companyContact, navigationItems, productCategories } from '../../data/h
  */
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] text-white">
+    <>
+      <CertificationStrip />
+      <footer className="bg-[#050505] text-white">
       <Container className="py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Introduction */}
@@ -157,5 +160,6 @@ export default function Footer() {
         </Container>
       </div>
     </footer>
+    </>
   );
 }
