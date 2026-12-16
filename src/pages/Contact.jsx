@@ -7,7 +7,6 @@ import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import EnquiryForm from '../components/common/EnquiryForm';
 import DownloadCard from '../components/common/DownloadCard';
-import ArticleCard from '../components/common/ArticleCard';
 import { companyContact } from '../data/homeData';
 import { contactResourcesData } from '../data/pagesData';
 
@@ -154,22 +153,6 @@ export default function Contact() {
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               {contactResourcesData.downloads.map((item) => (
                 <DownloadCard key={item.id} item={item} />
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* 04. Industry Articles & Insights */}
-        <section id="articles" className="scroll-mt-24 bg-white py-16 lg:py-20">
-          <Container>
-            <SectionHeading
-              label="Insights"
-              title="Industry Articles &amp; Insights"
-              description="Sample editorial perspectives on retort food manufacturing, commercial kitchen efficiency, and menu standardisation."
-            />
-            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {contactResourcesData.articles.map((article) => (
-                <ArticleCard key={article.id} article={article} />
               ))}
             </div>
           </Container>

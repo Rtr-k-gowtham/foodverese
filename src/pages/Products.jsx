@@ -11,15 +11,16 @@ import { catalogueCategories, catalogueProducts } from '../data/productsData';
 
 const categoryImageMap = {
   'ready-to-cook-gravies': '/images/cat-gravies.jpg',
-  'regional-gravies': '/images/cat-regional.jpg',
-  'heat-and-eat': '/images/cat-rte.jpg',
   'jain-food-solutions': '/images/cat-jain.jpg',
-  'rice-and-khichdi': '/images/cat-biryani.jpg',
+  'rice-and-khichdi': '/images/dishes/dish-jeera-rice.jpg',
+  'regional-gravies': '/images/dishes/dish-regional-curry.jpg',
+  'heat-and-eat': '/images/dishes/dish-paneer-makhani.jpg',
   'concentrated-gravies-pastes': '/images/cat-sauces.jpg',
   'chutneys-and-marinades': '/images/cat-chutneys.jpg',
-  'biryani-bases': '/images/cat-biryani.jpg',
   'sauces': '/images/cat-sauces.jpg',
-  'premixes-base-masala': '/images/cat-sauces.jpg',
+  'premix': '/images/dishes/dish-pav-bhaji.jpg',
+  'biryani-bases': '/images/cat-biryani.jpg',
+  'base-masala': '/images/cat-regional.jpg',
   'sweets-and-premixes': '/images/cat-sweets.jpg',
 };
 
@@ -127,7 +128,7 @@ export default function Products() {
                         onClick={() => handleCategorySelect(cat.id)}
                         className="group flex h-full w-full flex-col overflow-hidden rounded-[6px] border border-[#efefef] bg-white text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#B69A63] hover:shadow-md cursor-pointer"
                       >
-                        <div className="relative border-b border-[#f3f3f3] bg-white">
+                        <div className="border-b border-[#f3f3f3] bg-white">
                           <div className="aspect-[4/3.2] w-full overflow-hidden bg-white">
                             <img
                               src={cat.image}
@@ -136,14 +137,9 @@ export default function Products() {
                               loading="lazy"
                             />
                           </div>
-                          <span className="absolute right-4 -bottom-5 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#27272f] p-1 text-white shadow-md transition-colors duration-300 group-hover:bg-[#91ad3e]">
-                            <span className="flex h-full w-full items-center justify-center rounded-full border border-dashed border-white/60 text-[11px] font-semibold">
-                              {cat.count}
-                            </span>
-                          </span>
                         </div>
 
-                        <div className="flex flex-1 flex-col justify-between p-6 pt-7">
+                        <div className="flex flex-1 flex-col justify-between p-6">
                           <div>
                             <h3 className="text-[17px] font-semibold leading-snug text-[#27272f] transition-colors group-hover:text-[#741B20]">
                               {cat.name}

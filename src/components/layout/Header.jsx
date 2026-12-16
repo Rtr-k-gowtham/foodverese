@@ -5,41 +5,29 @@ import Container from '../common/Container';
 import { companyContact } from '../../data/homeData';
 
 const navLinks = [
-  {
-    label: 'HOME',
-    to: '/',
-    children: [
-      { label: 'Home Overview', to: '/' },
-      { label: 'Our Food Portfolio', to: '/#product-categories' },
-      { label: 'Gravy Pouch Showcase', to: '/#gravy-showcase' },
-      { label: 'Food Solutions', to: '/#solutions' },
-      { label: 'B2B Sectors', to: '/#industry-solutions' },
-    ],
-  },
+  { label: 'HOME', to: '/' },
   {
     label: 'ABOUT US',
     to: '/about',
     matchPaths: ['/about', '/manufacturing-quality'],
-    children: [
-      { label: 'Our Story & History', to: '/about' },
-      { label: 'Vision & Mission', to: '/about#vision-mission' },
-      { label: 'Partner Perspectives', to: '/about#partner-perspectives' },
-      { label: 'Manufacturing & Quality', to: '/manufacturing-quality' },
-    ],
   },
   {
     label: 'PRODUCTS',
     to: '/products',
     matchPaths: ['/products'],
     children: [
-      { label: 'All Categories', to: '/products' },
-      { label: 'Ready-to-Cook Gravies', to: '/products?category=ready-to-cook-gravies' },
+      { label: 'All 12 Categories', to: '/products' },
+      { label: 'Ready Gravies', to: '/products?category=ready-to-cook-gravies' },
+      { label: 'Jain Food Solutions', to: '/products?category=jain-food-solutions' },
+      { label: 'Rice', to: '/products?category=rice-and-khichdi' },
       { label: 'Regional Gravies', to: '/products?category=regional-gravies' },
       { label: 'Heat & Eat', to: '/products?category=heat-and-eat' },
-      { label: 'Jain Food Solutions', to: '/products?category=jain-food-solutions' },
-      { label: 'Rice & Khichdi', to: '/products?category=rice-and-khichdi' },
-      { label: 'Biryani Bases', to: '/products?category=biryani-bases' },
+      { label: 'Concentrated Gravies & Pastes', to: '/products?category=concentrated-gravies-pastes' },
       { label: 'Chutneys & Marinades', to: '/products?category=chutneys-and-marinades' },
+      { label: 'Sauces', to: '/products?category=sauces' },
+      { label: 'Premix', to: '/products?category=premix' },
+      { label: 'Biryani Bases', to: '/products?category=biryani-bases' },
+      { label: 'Base Masala', to: '/products?category=base-masala' },
       { label: 'Sweets & Premixes', to: '/products?category=sweets-and-premixes' },
     ],
   },
@@ -48,23 +36,16 @@ const navLinks = [
     to: '/industry-solutions',
     matchPaths: ['/industry-solutions', '/private-label'],
     children: [
-      { label: 'All Solutions', to: '/industry-solutions' },
       { label: 'International Culinary Diversity', to: '/industry-solutions/international-culinary-diversity' },
       { label: 'HoReCa, QSRs & Professional Kitchens', to: '/industry-solutions/horeca-qsr-kitchens' },
       { label: 'Private Label Manufacturing', to: '/private-label' },
       { label: 'Global Manufacturing Partnerships', to: '/industry-solutions/global-food-manufacturing-partnerships' },
-      { label: 'Manufacturing & Quality', to: '/manufacturing-quality' },
     ],
   },
   {
     label: 'CONTACT',
     to: '/contact',
     matchPaths: ['/contact'],
-    children: [
-      { label: 'Contact & Business Enquiry', to: '/contact' },
-      { label: 'Brochures & Downloads', to: '/contact#downloads' },
-      { label: 'Industry Articles & Insights', to: '/contact#articles' },
-    ],
   },
 ];
 

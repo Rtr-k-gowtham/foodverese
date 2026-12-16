@@ -301,7 +301,7 @@ export default function ProductDetail() {
         <CTASection
           label="Bulk & Custom Supply"
           title="Need Custom Pack Sizes or Private Label?"
-          description="Our Nagpur manufacturing facility supports 1 kg institutional pouches, retail formats, and custom spice formulations."
+          description="Our Nagpur manufacturing facility supports Institutional Pouches, retail formats, and custom spice formulations."
           primaryButton={{ label: 'Contact Our Team', to: '/contact' }}
           secondaryButton={{ label: 'Private Label Solutions', to: '/private-label' }}
         />

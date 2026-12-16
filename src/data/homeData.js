@@ -28,7 +28,7 @@ export const heroSlides = [
     description:
       'Delivering authentic Ready-to-Eat and Ready-to-Cook food solutions through culinary expertise, advanced manufacturing and customised food partnerships.',
     meta: ['Retort Technology', '60+ Culinary Solutions', 'Nagpur, India'],
-    image: '/images/hero-culinary.jpg',
+    image: '/images/hero-banner-1.jpg',
     imageAlt: 'Authentic Indian curries, gravies, and culinary preparations by Foodverse Global',
     to: '/products',
   },
@@ -39,8 +39,8 @@ export const heroSlides = [
     description:
       'Calibrated thermal sterilization inside high-barrier multi-layer aluminum pouches locks in natural spice aroma and colour without cold-chain dependency.',
     meta: ['Butibori Plant', 'Multi-Layer Pouches', 'HoReCa & Retail'],
-    image: '/images/retort-manufacturing.jpg',
-    imageAlt: 'Foodverse Global stainless steel retort food manufacturing facility',
+    image: '/images/hero-banner-2.jpg',
+    imageAlt: 'Traditional Indian biryani, gravies, and hospitality meal spread',
     to: '/manufacturing-quality',
   },
   {
@@ -48,10 +48,10 @@ export const heroSlides = [
     category: 'Private Label & B2B',
     title: 'Customised Formulations & Scalable Kitchen Supply.',
     description:
-      'From 1 kg institutional pouches to retail private-label lines, our culinary R&D team partners with restaurants, QSRs, and export brands.',
-    meta: ['Custom Recipes', '1 kg & Retail Packs', 'Pan-India & Export'],
-    image: '/images/about-kitchen.jpg',
-    imageAlt: 'Commercial culinary preparation at Foodverse Global kitchen',
+      'From Institutional Pouches to retail private-label lines, our culinary R&D team partners with restaurants, QSRs, and export brands.',
+    meta: ['Custom Recipes', 'HoReCa & Retail Packs', 'Pan-India & Export'],
+    image: '/images/hero-banner-3.jpg',
+    imageAlt: 'Indian curry base and whole ground spices prepared for B2B kitchens',
     to: '/private-label',
   },
 ];
@@ -103,7 +103,7 @@ export const productCategories = [
       'Foundational culinary bases including Classic Makhani, Bhuna, Yellow, White, and Palak gravies for rapid kitchen assembly.',
     image: '/images/cat-gravies.jpg',
     imageAlt: 'Authentic Indian Ready-to-Cook Makhani and Bhuna gravies',
-    packFormats: '1 kg Institutional Pouch & Retail Packs',
+    packFormats: 'Institutional Pouch & Retail Packs',
     items: [
       'Classic Makhani Gravy',
       'Bhuna Gravy',
@@ -122,7 +122,7 @@ export const productCategories = [
       'Region-specific Indian recipe bases such as Vatana Misal Rasa, Desi Tadka, and Kheema Masala crafted for authentic character.',
     image: '/images/cat-regional.jpg',
     imageAlt: 'Traditional Indian regional gravy served in ceramic bowl',
-    packFormats: '1 kg HoReCa Pouch & Custom Batch Sizes',
+    packFormats: 'HoReCa Pouch & Custom Batch Sizes',
     items: [
       'Vatana Misal Rasa Gravy',
       'Desi Tadka',
@@ -168,7 +168,7 @@ export const productCategories = [
       'Dedicated onion-free and garlic-free gravies and meal preparations formulated to meet strict dietary standards without compromise.',
     image: '/images/cat-jain.jpg',
     imageAlt: 'Jain-friendly paneer and spinach curry without onion or garlic',
-    packFormats: '1 kg Institutional & Retail Pouches',
+    packFormats: 'Institutional & Retail Pouches',
     items: [
       'Jain Makhani Gravy (No Onion / No Garlic)',
       'Jain Yellow Gravy',
@@ -327,7 +327,7 @@ export const culinaryInsights = [
     id: 'insight-kitchen',
     category: 'Kitchen Precision',
     title: 'Standardising Multi-Outlet Menus Without Compromising Chef Craft',
-    meta: ['HoReCa & QSR', '1 kg Pouches', 'Zero Prep Wastage'],
+    meta: ['HoReCa & QSR', 'Institutional Pouches', 'Zero Prep Wastage'],
     description:
       'Replace hours of onion peeling, tomato simmering, and masala grinding with batch-consistent base gravies—cutting ticket turnaround times and preserving identical flavour across every outlet.',
     image: '/images/about-kitchen.jpg',
@@ -427,7 +427,7 @@ export const industryShowcaseGrid = [
   {
     id: 'grid-qsr',
     category: 'Scaling',
-    meta: ['Multi-Outlet', 'Zero Drift', '1 kg Pouches'],
+    meta: ['Multi-Outlet', 'Zero Drift', 'Institutional Pouches'],
     title: 'QSR & Cloud Kitchens',
     description:
       'Standardised gravy and sauce bases built for multi-outlet consistency and rapid delivery-kitchen scaling.',

@@ -63,7 +63,7 @@ export const aboutPageData = {
   commitment: {
     label: 'Our Commitment',
     title: 'Long-Term Partnerships Built on Reliability.',
-    body: 'Whether supplying 1 kg institutional pouches to multi-city restaurant groups or developing custom private-label lines for retail entrepreneurs, Foodverse Global operates as an extension of your culinary and supply chain team.',
+    body: 'Whether supplying Institutional Pouches to multi-city restaurant groups or developing custom private-label lines for retail entrepreneurs, Foodverse Global operates as an extension of your culinary and supply chain team.',
     image: '/images/retort-manufacturing.jpg',
     imageAlt: 'Foodverse Global manufacturing facility commitment to quality',
   },
@@ -172,7 +172,7 @@ export const industryPageData = {
       tagline: 'From Indian Regional Cuisines to Global Favourites.',
       description:
         'Foodverse Global develops and manufactures food solutions inspired by regional and international cuisines. We create customised recipes and product formats to meet diverse tastes, market needs and business needs across foodservice, retail and global markets too.',
-      image: '/images/cat-regional.jpg',
+      image: '/images/Solutions/internatnal.png',
       to: '/industry-solutions/international-culinary-diversity',
       ctaLabel: 'View Solution Details',
     },
@@ -182,7 +182,7 @@ export const industryPageData = {
       tagline: 'Simplifying Kitchens. Ensuring Consistency.',
       description:
         'Foodverse Global supports hotels, restaurants, QSRs, cloud kitchens and catering businesses with ready-to-use food products, customised recipes and standardised solutions designed to improve kitchen efficiency, maintain consistency and simplify food operations.',
-      image: '/images/about-kitchen.jpg',
+      image: '/images/Solutions/horeca-qsrs.png',
       to: '/industry-solutions/horeca-qsr-kitchens',
       ctaLabel: 'View Solution Details',
     },
@@ -192,7 +192,7 @@ export const industryPageData = {
       tagline: 'Your Brand. Our Manufacturing Expertise.',
       description:
         'Foodverse Global partners with food brands to develop customised products under their own brand identity. From recipe formulation and flavour customisation to packaging support and scalable contract manufacturing, we help bring your own product ideas to market.',
-      image: '/images/cat-gravies.jpg',
+      image: '/images/Solutions/private-lable.png',
       to: '/private-label',
       ctaLabel: 'View Private Label Details',
     },
@@ -202,7 +202,7 @@ export const industryPageData = {
       tagline: 'Indian Manufacturing. Global Food Opportunities.',
       description:
         'Foodverse Global partners with international food businesses to develop customised products inspired by Indian and global cuisines. We support importers, distributors, retailers and foodservice brands with manufacturing solutions tailored to varied market needs.',
-      image: '/images/cta-overhead-food.jpg',
+      image: '/images/Solutions/global-foods.png',
       to: '/industry-solutions/global-food-manufacturing-partnerships',
       ctaLabel: 'View Solution Details',
     },
@@ -228,7 +228,7 @@ export const industryPageData = {
       id: 'qsr-cloud-kitchens',
       title: 'QSR & Cloud Kitchens',
       description:
-        'Scale across multiple delivery zones and cities with zero flavour drift. Ambient 1 kg retort pouches simplify dark-kitchen storage and enable lean, high-throughput assembly.',
+        'Scale across multiple delivery zones and cities with zero flavour drift. Ambient Institutional retort pouches simplify dark-kitchen storage and enable lean, high-throughput assembly.',
       highlights: ['Multi-outlet taste uniformity', 'Minimal cold-chain dependency', 'Compact dry-shelf storage'],
       image: '/images/cat-biryani.jpg',
     },
@@ -371,8 +371,8 @@ export const solutionDetails = [
     group: 'Core Solutions',
     title: 'International Culinary Diversity',
     tagline: 'From Indian Regional Cuisines to Global Favourites.',
-    image: '/images/cat-regional.jpg',
-    secondaryImage: '/images/cat-gravies.jpg',
+    image: '/images/Solutions/internatnal.png',
+    secondaryImage: '/images/Solutions/global-foods.png',
     overview:
       'Foodverse Global develops and manufactures food solutions inspired by regional and international cuisines. We create customised recipes and product formats to meet diverse tastes, market needs and business needs across foodservice, retail and global markets too.',
     extendedDetails:
@@ -385,7 +385,7 @@ export const solutionDetails = [
       'Retort-sterilized ambient pouches locking in fresh spice aroma for 12+ months',
     ],
     targetFormats: [
-      'Ready-to-Cook Gravies (1 kg HoReCa)',
+      'Ready-to-Cook Gravies (HoReCa)',
       'Heat & Eat Meals (200g–300g Retail)',
       'Concentrated Cooking Pastes',
       'Biryani & Khichdi Bases',
@@ -394,7 +394,7 @@ export const solutionDetails = [
       { label: 'Cuisine Coverage', value: 'North Indian, Regional Indian, Jain & Custom Global Sauces' },
       { label: 'Preservation', value: 'Thermal Retort Sterilization (Zero Chemical Preservatives)' },
       { label: 'Shelf Life', value: '12+ Months at Ambient Room Temperature' },
-      { label: 'Pack Options', value: '1 kg Institutional Pouches, Retail Packs & Custom Weights' },
+      { label: 'Pack Options', value: 'Institutional Pouches, Retail Packs & Custom Weights' },
       { label: 'Recommended Range', value: 'Ready-to-Cook Gravies, Regional Gravies, Jain Solutions' },
     ],
     relatedProductCategory: 'regional-gravies',
@@ -404,12 +404,12 @@ export const solutionDetails = [
     group: 'Core Solutions',
     title: 'Solutions for HoReCa, QSRs & Professional Kitchens',
     tagline: 'Simplifying Kitchens. Ensuring Consistency.',
-    image: '/images/about-kitchen.jpg',
-    secondaryImage: '/images/hero-culinary.jpg',
+    image: '/images/Solutions/horeca-qsrs.png',
+    secondaryImage: '/images/Solutions/internatnal.png',
     overview:
       'Foodverse Global supports hotels, restaurants, QSRs, cloud kitchens and catering businesses with ready-to-use food products, customised recipes and standardised solutions designed to improve kitchen efficiency, maintain consistency and simplify food operations.',
     extendedDetails:
-      'Traditional restaurant prep requires hours of sorting, chopping, caramelising onions, and simmering base gravies. By standardising foundational gravies, Chop Masala, and biryani bases in ambient 1 kg retort pouches, professional kitchens cut ticket turnaround times, lower wastage, and deliver uniform taste across every shift and branch.',
+      'Traditional restaurant prep requires hours of sorting, chopping, caramelising onions, and simmering base gravies. By standardising foundational gravies, Chop Masala, and biryani bases in ambient Institutional retort pouches, professional kitchens cut ticket turnaround times, lower wastage, and deliver uniform taste across every shift and branch.',
     keyCapabilities: [
       'Eliminate hours of raw onion-tomato browning and masala grinding',
       'Standardised portion yield and predictable food cost per plate',
@@ -418,7 +418,7 @@ export const solutionDetails = [
       'Ideal for multi-outlet QSR expansion without flavour drift',
     ],
     targetFormats: [
-      '1 kg Institutional Gravy Pouches',
+      'Institutional Gravy Pouches',
       'Concentrated Chop Masala & Pastes',
       'Banquet & Catering Bulk Packs',
       'Standardised Marinades & Chutneys',
@@ -437,8 +437,8 @@ export const solutionDetails = [
     group: 'Core Solutions',
     title: 'Private Label Manufacturing',
     tagline: 'Your Brand. Our Manufacturing Expertise.',
-    image: '/images/cat-gravies.jpg',
-    secondaryImage: '/images/retort-manufacturing.jpg',
+    image: '/images/Solutions/private-lable.png',
+    secondaryImage: '/images/Solutions/global-foods.png',
     overview:
       'Foodverse Global partners with food brands to develop customised products under their own brand identity. From recipe formulation and flavour customisation to packaging support and scalable contract manufacturing, we help bring your own product ideas to market.',
     extendedDetails:
@@ -470,8 +470,8 @@ export const solutionDetails = [
     group: 'Core Solutions',
     title: 'Global Food Manufacturing Partnerships',
     tagline: 'Indian Manufacturing. Global Food Opportunities.',
-    image: '/images/cta-overhead-food.jpg',
-    secondaryImage: '/images/retort-manufacturing.jpg',
+    image: '/images/Solutions/global-foods.png',
+    secondaryImage: '/images/Solutions/internatnal.png',
     overview:
       'Foodverse Global partners with international food businesses to develop customised products inspired by Indian and global cuisines. We support importers, distributors, retailers and foodservice brands with manufacturing solutions tailored to varied market needs.',
     extendedDetails:
@@ -480,12 +480,12 @@ export const solutionDetails = [
       'Ambient shipping eliminates costly reefer / cold-chain freight overhead',
       'Export-ready multi-layer barrier pouches engineered for long transit',
       'Customised allergen, dietary (Halal / Jain), and regional spice profiles',
-      'Flexible institutional (1 kg) and retail consumer pouch configurations',
+      'Flexible institutional (Institutional) and retail consumer pouch configurations',
       'Consistent export documentation & batch traceability from Nagpur',
     ],
     targetFormats: [
       'Export-Ready Retail RTE Meals',
-      'Overseas HoReCa 1 kg Gravy Pouches',
+      'Overseas HoReCa Gravy Pouches',
       'Airline & Institutional Catering Packs',
       'Distributor Private-Label Lines',
     ],
@@ -515,7 +515,7 @@ export const solutionDetails = [
       'Rapid finishing with fresh cream, butter, herbs, or protein at order',
       'Dedicated Jain gravy options for wedding and corporate hospitality groups',
     ],
-    targetFormats: ['1 kg Institutional Gravy Pouches', 'Biryani & Regional Bases', 'Jain Curries'],
+    targetFormats: ['Institutional Gravy Pouches', 'Biryani & Regional Bases', 'Jain Curries'],
     specs: [
       { label: 'Best Suited For', value: 'Star Hotels, Banquet Halls, Destination Resorts' },
       { label: 'Kitchen Impact', value: 'Faster service during peak banquet & room-service hours' },
@@ -536,7 +536,7 @@ export const solutionDetails = [
     extendedDetails:
       'Independent restaurants and fine-dining groups use our Classic Makhani, Bhuna, White, Yellow, and Palak bases to eliminate labour-intensive morning mise en place while empowering chefs to focus on final seasoning, plating, and guest hospitality.',
     keyCapabilities: [
-      'Consistent food cost and portion yield per 1 kg pouch',
+      'Consistent food cost and portion yield per institutional pouch',
       'Lower raw vegetable spoilage and kitchen trim wastage',
       'Faster table turns during weekend lunch and dinner rushes',
       'Seamless menu expansion with minimal extra back-of-house equipment',
@@ -558,7 +558,7 @@ export const solutionDetails = [
     image: '/images/cat-biryani.jpg',
     secondaryImage: '/images/cat-sauces.jpg',
     overview:
-      'Scale across multiple delivery zones and cities with zero flavour drift. Ambient 1 kg retort pouches simplify dark-kitchen storage and enable lean, high-throughput assembly.',
+      'Scale across multiple delivery zones and cities with zero flavour drift. Ambient Institutional retort pouches simplify dark-kitchen storage and enable lean, high-throughput assembly.',
     extendedDetails:
       'Cloud kitchens and quick-service chains operate inside compact footprints where space, speed, and consistency dictate unit economics. Foodverse Global pouches require zero refrigerated storage until opened and allow small teams to assemble complex Indian meals in minutes.',
     keyCapabilities: [
@@ -567,7 +567,7 @@ export const solutionDetails = [
       'Minimal chef skill dependency—simple heat, finish, and pack workflow',
       'Supports combo bowls, biryani boxes, curries, and rice meals',
     ],
-    targetFormats: ['1 kg Gravy & Biryani Bases', 'Heat & Eat Curries', 'Rice & Khichdi'],
+    targetFormats: ['Gravy & Biryani Bases', 'Heat & Eat Curries', 'Rice & Khichdi'],
     specs: [
       { label: 'Best Suited For', value: 'Multi-Brand Cloud Kitchens, QSR Counters, Food Courts' },
       { label: 'Footprint Benefit', value: 'Zero chiller footprint for unopened stock' },
@@ -588,12 +588,12 @@ export const solutionDetails = [
     extendedDetails:
       'Institutional kitchens serving hundreds or thousands of meals daily rely on exact portion forecasting, strict hygiene compliance, and accommodating dietary needs such as Jain meals. Our retort-sterilized bases ensure safe, repeatable large-batch execution.',
     keyCapabilities: [
-      'Exact, repeatable yield per 1 kg pouch simplifies procurement planning',
+      'Exact, repeatable yield per institutional pouch simplifies procurement planning',
       'Dedicated Jain formulations free from onion and garlic',
       'Preservative-free thermal sterilization ensures high microbiological safety',
       'Reliable ambient stock buffering for unexpected event headcount increases',
     ],
-    targetFormats: ['1 kg Institutional Gravies', 'Dal & Khichdi Meals', 'Jain Bases', 'Halwa Sweets'],
+    targetFormats: ['Institutional Gravies', 'Dal & Khichdi Meals', 'Jain Bases', 'Halwa Sweets'],
     specs: [
       { label: 'Best Suited For', value: 'Industrial Canteens, Event Caterers, Healthcare & Campus Dining' },
       { label: 'Portion Control', value: 'Predictable batch-to-batch weight and gravy viscosity' },
@@ -699,7 +699,7 @@ export const articleDetails = [
     keyTakeaways: [
       'Base gravies eliminate outlet-to-outlet taste variation caused by chef turnover or raw ingredient seasonality.',
       'Kitchen teams cut prep labour and finish signature curries in minutes.',
-      'Standardised 1 kg institutional packs give finance teams predictable yield and plate cost.',
+      'Standardised Institutional packs give finance teams predictable yield and plate cost.',
     ],
     sections: [
       {
@@ -712,7 +712,7 @@ export const articleDetails = [
       },
       {
         heading: 'Predictable Yield & Lower Kitchen Wastage',
-        body: 'Because each 1 kg pouch delivers fixed viscosity and portion yield, restaurants reduce raw vegetable trim loss, cut prep fuel consumption, and scale new dark kitchens or franchise branches without hiring large back-of-house prep brigades.',
+        body: 'Because each institutional pouch delivers fixed viscosity and portion yield, restaurants reduce raw vegetable trim loss, cut prep fuel consumption, and scale new dark kitchens or franchise branches without hiring large back-of-house prep brigades.',
       },
     ],
     relatedLink: { label: 'Explore Ready-to-Cook Gravies', to: '/products?category=ready-to-cook-gravies' },
@@ -788,7 +788,7 @@ export const articleDetails = [
     image: '/images/about-kitchen.jpg',
     keyTakeaways: [
       'Reallocate chef hours from repetitive chopping to plating, finishing, and guest experience.',
-      '1 kg ambient pouches simplify inventory management and reduce cold-storage footprint.',
+      'Institutional ambient pouches simplify inventory management and reduce cold-storage footprint.',
       'Consistent viscosity and spice balance ensure predictable taste across all branches.',
     ],
     sections: [

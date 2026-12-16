@@ -24,7 +24,6 @@ import SectionTitleTwo from '../components/common/SectionTitleTwo';
 import ImageHoverOverlay from '../components/common/ImageHoverOverlay';
 import PostMetaRow from '../components/common/PostMetaRow';
 import ScrollToTopButton from '../components/common/ScrollToTopButton';
-import SolutionsGrid from '../components/common/SolutionsGrid';
 import {
   aboutContent,
   companyContact,
@@ -292,104 +291,7 @@ export default function Home() {
           </Container>
         </section>
 
-        {/* 3. Fluid Section Two (white bg, #e8e8e8 watermark, #de9190 btn-style-two) */}
-        <section className="relative overflow-hidden border-y border-[#efefef] bg-white">
-          <div
-            aria-hidden="true"
-            className="font-cursive pointer-events-none absolute bottom-16 left-4 z-0 select-none text-[120px] leading-none text-[#e8e8e8] opacity-50 sm:text-[180px] lg:text-[240px]"
-          >
-            Product book
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
-            {/* Left Content Column */}
-            <div className="flex flex-col justify-center px-6 py-20 sm:px-12 lg:col-span-6 lg:py-28 xl:pl-24 xl:pr-14">
-              <Reveal>
-                <h2 className="font-cursive text-[44px] leading-[1.2] text-[#27272f] sm:text-[48px]">
-                  Foodverse product catalogue!
-                </h2>
-                <p className="mt-2.5 max-w-lg text-[14px] leading-[1.8] text-[#5e5e5e]">
-                  Get your copy of Foodverse Global&apos;s catalogue featuring 60+ Ready-to-Eat
-                  and Ready-to-Cook gravies, regional bases, and retort specifications!
-                </p>
-
-                {/* Three-Up Brochure Book Mockup Slider (.book-list) */}
-                <div className="mt-7 flex max-w-[520px] items-center gap-2.5 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setBrochurePage((p) => (p <= 1 ? 17 : p - 1))}
-                    aria-label="Previous brochure pages"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e0e4da] bg-white text-[#27272f] shadow-sm transition-colors hover:bg-[#de9190] hover:text-white cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-
-                  <div className="grid flex-1 grid-cols-3 gap-3 sm:gap-4">
-                    {[0, 1, 2].map((offset) => {
-                      const pageNum = ((brochurePage - 1 + offset) % 17) + 1;
-                      return (
-                        <img
-                          key={pageNum}
-                          src={brochureImgUrl(pageNum)}
-                          alt={`Foodverse Global Brochure Page ${pageNum}`}
-                          onClick={() => {
-                            setBrochurePage(pageNum);
-                            setBrochureModalOpen(true);
-                          }}
-                          className="h-auto w-full cursor-pointer rounded-[2px] bg-white object-contain shadow-md transition-transform duration-300 hover:-translate-y-1.5"
-                          loading="lazy"
-                        />
-                      );
-                    })}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setBrochurePage((p) => (p >= 17 ? 1 : p + 1))}
-                    aria-label="Next brochure pages"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e0e4da] bg-white text-[#27272f] shadow-sm transition-colors hover:bg-[#de9190] hover:text-white cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                {/* Pill Button (.btn-style-two) + Full View */}
-                <div className="mt-8 flex flex-wrap items-center gap-5">
-                  <a
-                    href="/Foodverse%20Global%20Brochure%20-%20FINAL%20.pdf"
-                    download="Foodverse-Global-Brochure.pdf"
-                    className="group inline-flex items-center rounded-[50px] border border-[#de9190] bg-transparent py-[6px] pl-[7px] pr-[35px] text-[16px] font-medium capitalize text-[#27272f] transition-colors duration-300 hover:bg-[#de9190] hover:text-white"
-                  >
-                    <span className="mr-[22px] flex h-12 w-12 items-center justify-center rounded-full bg-[#de9190] text-white transition-colors duration-300 group-hover:bg-[#111111]">
-                      <Download className="h-4 w-4" />
-                    </span>
-                    <span>Download Now</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setBrochureModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#de9190] hover:text-[#91ad41] hover:underline cursor-pointer"
-                  >
-                    <Maximize2 className="h-4 w-4" />
-                    Full View
-                  </button>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Right Full-Bleed Image Column */}
-            <div className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#27272f] lg:col-span-6 lg:min-h-[540px]">
-              <img
-                src="/images/cta-overhead-food.jpg"
-                alt="Foodverse Global – Bringing Authentic Indian Food to Global Markets"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 4. Recipe Section Three (Featured Product Left + 3 Recent Formulations Right) */}
+        {/* 4. Product Showcase (Featured Formulation Left + 3 Signature Products Right) */}
         <section id="featured-products" className="bg-white py-24">
           <Container>
             {featuredProducts.length > 0 && (
@@ -397,7 +299,7 @@ export default function Home() {
                 {/* Left Column: Featured Product */}
                 <div className="lg:col-span-6">
                   <SectionTitleTwo
-                    eyebrow="all post"
+                    eyebrow="our products"
                     title="Featured Formulations"
                     className="mb-14"
                   />
@@ -436,7 +338,7 @@ export default function Home() {
                         </span>
 
                         <PostMetaRow
-                          items={['Retort Pouch', '12+ Months Shelf Life', '1 kg / Retail']}
+                          items={['Retort Pouch', '12+ Months Shelf Life', 'HoReCa / Retail']}
                           className="mt-4"
                         />
 
@@ -452,11 +354,11 @@ export default function Home() {
                   </Reveal>
                 </div>
 
-                {/* Right Column: Recent Formulations */}
+                {/* Right Column: Signature Products */}
                 <div className="lg:col-span-6">
                   <SectionTitleTwo
-                    eyebrow="all post"
-                    title="Recent Formulations"
+                    eyebrow="our products"
+                    title="Signature Products"
                     className="mb-14"
                   />
 
@@ -581,7 +483,7 @@ export default function Home() {
         <section id="product-categories" className="scroll-mt-24 bg-white pb-6">
           <Container>
             <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <SectionTitleTwo eyebrow="category portfolio" title="Our Food Portfolio" />
+              <SectionTitleTwo eyebrow="our categories" title="Our Food Portfolio" />
               <Link
                 to="/products"
                 className="inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#de9190] hover:text-[#91ad41] hover:underline"
@@ -1124,7 +1026,7 @@ export default function Home() {
           <Container>
             <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <SectionTitleTwo
-                eyebrow="all post"
+                eyebrow="our products"
                 title="The Most Popular Solutions"
               />
               <div className="flex items-center gap-2">
@@ -1182,80 +1084,6 @@ export default function Home() {
                     </h3>
                   </div>
                 </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* 10A. Core Food Solutions (Brochure 2x2 Grid) */}
-        <section id="solutions" className="scroll-mt-24 border-t border-[#efefef] bg-white py-16 lg:py-20">
-          <Container>
-            <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <SectionTitleTwo
-                eyebrow="a world of cuisines"
-                title="One Food Solutions Partner"
-              />
-              <Link
-                to="/industry-solutions"
-                className="inline-flex shrink-0 items-center gap-1.5 text-[13.5px] font-semibold text-[#de9190] hover:text-[#91ad41] hover:underline"
-              >
-                Explore All Solutions
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <SolutionsGrid />
-          </Container>
-        </section>
-
-        {/* 10B. News Section Three (3x2 Grid of Industry & B2B Solutions) */}
-        <section id="industry-solutions" className="scroll-mt-24 bg-white pb-20 pt-4">
-          <Container>
-            <SectionTitleTwo
-              eyebrow="b2b sectors"
-              title="Food Solutions for Every Business"
-              className="mb-14"
-            />
-
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-              {industryShowcaseGrid.map((card, idx) => (
-                <Reveal key={card.id} delay={(idx % 3) * 70}>
-                  <article className="group">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#f7f7f7]">
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                        loading="lazy"
-                      />
-                      <ImageHoverOverlay
-                        ariaLabel={`Preview ${card.title}`}
-                        onZoom={() =>
-                          setLightboxImage({
-                            src: card.image,
-                            title: card.title,
-                            category: card.category,
-                          })
-                        }
-                      />
-                    </div>
-
-                    <div className="pt-7">
-                      <span className="inline-block rounded-[8px] bg-[#91ad41] px-[18px] py-[2px] text-[12px] font-normal uppercase text-white">
-                        {card.category}
-                      </span>
-
-                      <PostMetaRow items={card.meta} className="mt-4" />
-
-                      <h3 className="mt-2.5 text-[18px] font-semibold text-[#27272f] transition-colors duration-300 group-hover:text-[#91ad41]">
-                        <Link to={card.to}>{card.title}</Link>
-                      </h3>
-
-                      <p className="mt-2 text-[14px] leading-[1.8] text-[#5e5e5e]">
-                        {card.description}
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
               ))}
             </div>
           </Container>

@@ -219,7 +219,7 @@ export default function EnquiryForm({
               type="text"
               value={values.subject}
               onChange={handleChange('subject')}
-              placeholder="e.g. Bulk 1 kg Gravy Supply"
+              placeholder="e.g. Bulk Institutional Gravy Supply"
               className="mt-1 w-full rounded-[3px] border border-[#E5E0D8] bg-white px-3 py-2 text-[13.5px] focus:border-[#741B20] focus:outline-none"
             />
           </div>
@@ -248,7 +248,7 @@ export default function EnquiryForm({
               type="text"
               value={values.packagingRequirements}
               onChange={handleChange('packagingRequirements')}
-              placeholder="e.g. 250g retail pouch or 1 kg HoReCa"
+              placeholder="e.g. 250g retail pouch or HoReCa"
               className="mt-1 w-full rounded-[3px] border border-[#E5E0D8] bg-white px-3 py-2 text-[13.5px] focus:border-[#741B20] focus:outline-none"
             />
           </div>

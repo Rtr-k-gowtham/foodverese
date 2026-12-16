@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import React from 'react';
+import { Check } from 'lucide-react';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Container from '../components/common/Container';
 import PageHero from '../components/common/PageHero';
 import Reveal from '../components/common/Reveal';
-import CTASection from '../components/common/CTASection';
 import { aboutPageData } from '../data/pagesData';
 
 const galleryStripTop = [
@@ -13,27 +12,6 @@ const galleryStripTop = [
   { src: '/images/cat-biryani.jpg', title: 'Biryani & Rice Bases' },
   { src: '/images/retort-manufacturing.jpg', title: 'Retort Sterilization' },
   { src: '/images/cat-sweets.jpg', title: 'Traditional Sweets' },
-];
-
-const partnerHighlights = [
-  {
-    quote:
-      'Consistent batch viscosity and authentic slow-cooked flavour allow our multi-city kitchens to plate signature curries in minutes without compromising culinary standards.',
-    author: 'HoReCa & Restaurant Partners',
-    role: 'Ready-to-Cook Gravy Systems',
-  },
-  {
-    quote:
-      'Retort-sterilized multi-layer pouches give us 12+ months of ambient shelf stability—removing cold-chain bottlenecks across regional distribution and export.',
-    author: 'Institutional & Export Buyers',
-    role: 'Ambient Retort Technology',
-  },
-  {
-    quote:
-      'Dedicated onion-free and garlic-free Jain formulations let our banquet and catering teams serve diverse dietary requirements with complete confidence.',
-    author: 'Catering & Hospitality Groups',
-    role: 'Jain & Regional Solutions',
-  },
 ];
 
 const bottomGallery = [
@@ -49,8 +27,6 @@ const bottomGallery = [
  * Structured after the Foodily About layout in Foodverse Global branding.
  */
 export default function About() {
-  const [quoteIdx, setQuoteIdx] = useState(0);
-
   return (
     <div className="min-h-screen bg-white text-[#292725]">
       <Header />
@@ -120,7 +96,76 @@ export default function About() {
           </Container>
         </section>
 
-        {/* 03. Four-Column Culinary & Manufacturing Showcase Strip */}
+        {/* 03. Founders' Message (Directly under About Story) */}
+        <section className="border-t border-[#E5E0D8] bg-[#F7F5F0] py-16 lg:py-20">
+          <Container>
+            <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#E5E0D8] pb-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-cursive text-[18px] font-medium text-[#741B20]">
+                  From Our Founders
+                </p>
+                <h2 className="mt-1 text-2xl font-semibold tracking-[-0.015em] text-[#292725] sm:text-3xl">
+                  Founders&apos; Message
+                </h2>
+              </div>
+              <p className="max-w-md text-[13.5px] leading-[1.6] text-[#5C5752]">
+                Leadership committed to culinary authenticity, manufacturing discipline, and dependable B2B food partnerships.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              {[
+                {
+                  name: 'Suchit Puri',
+                  role: 'Co-Founder',
+                  image: '/images/suchit-puri.jpg',
+                  message:
+                    'At Foodverse Global, Suchit Puri is focused on helping food businesses scale with greater consistency, efficiency and confidence. With a strong focus on food manufacturing, retort technology and customised RTE/RTC solutions, he works towards building dependable food partnerships for HoReCa businesses, QSRs, distributors and growing food brands.',
+                },
+                {
+                  name: 'Eva Puri',
+                  role: 'Founder',
+                  image: '/images/eva-puri.jpg',
+                  message:
+                    'Eva Puri is part of the vision behind Foodverse Global — bringing authentic food experiences to more people and markets. Her focus is on building a food business rooted in quality, trust, collaboration and the belief that great food should be accessible, convenient and consistent.',
+                },
+              ].map((founder) => (
+                <Reveal key={founder.name}>
+                  <article className="flex h-full flex-col gap-6 border border-[#E5E0D8] bg-white p-6 sm:flex-row sm:items-stretch sm:p-7">
+                    <div className="w-40 shrink-0 overflow-hidden border border-[#E5E0D8] bg-[#F7F5F0] sm:w-44">
+                      <img
+                        src={founder.image}
+                        alt={founder.name}
+                        className="h-full min-h-[200px] w-full object-cover object-top"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    <div className="flex flex-1 flex-col justify-between">
+                      <div>
+                        <span className="inline-block h-[2px] w-8 bg-[#741B20]" />
+                        <p className="mt-3 text-[14px] leading-[1.75] text-[#5C5752]">
+                          &ldquo;{founder.message}&rdquo;
+                        </p>
+                      </div>
+
+                      <div className="mt-6 border-t border-[#E5E0D8] pt-4">
+                        <h3 className="text-[16px] font-semibold text-[#741B20]">
+                          {founder.name}
+                        </h3>
+                        <p className="mt-0.5 text-[12.5px] font-medium uppercase tracking-[0.08em] text-[#38651C]">
+                          {founder.role}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+
+        {/* 04. Four-Column Culinary & Manufacturing Showcase Strip */}
         <section className="border-y border-[#E5E0D8] bg-white">
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {galleryStripTop.map((item) => (
@@ -144,7 +189,7 @@ export default function About() {
           </div>
         </section>
 
-        {/* 04. Vision & Mission + Manufacturing Philosophy */}
+        {/* 05. Vision & Mission */}
         <section id="vision-mission" className="scroll-mt-24 border-b border-[#E5E0D8] bg-white py-16 lg:py-20">
           <Container>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -172,90 +217,6 @@ export default function About() {
                 </p>
               </div>
             </div>
-
-            <div className="mt-8 grid grid-cols-1 border-t border-l border-[#E5E0D8] bg-white sm:grid-cols-2 lg:grid-cols-4">
-              {aboutPageData.philosophy.map((item, idx) => (
-                <div
-                  key={item.title}
-                  className="border-r border-b border-[#E5E0D8] p-6"
-                >
-                  <span className="text-[11px] font-bold tracking-[0.12em] text-[#B69A63]">
-                    0{idx + 1}
-                  </span>
-                  <h4 className="mt-2.5 text-[16px] font-semibold text-[#292725]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#5C5752]">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* 05. Partner Perspectives / Testimonial Carousel */}
-        <section id="partner-perspectives" className="scroll-mt-24 border-t border-[#E5E0D8] bg-white py-16 lg:py-20">
-          <Container>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="font-cursive text-[17px] font-medium text-[#741B20]">
-                Partner Perspectives
-              </p>
-              <h2 className="mt-1.5 text-2xl font-semibold text-[#292725] sm:text-3xl">
-                What Food Businesses Value
-              </h2>
-
-              <div className="mt-8 border border-[#E5E0D8] bg-white p-8 sm:p-10">
-                <Quote className="mx-auto h-7 w-7 text-[#B69A63]" />
-                <p className="mt-4 text-[15.5px] leading-[1.75] text-[#292725] sm:text-[17px]">
-                  &ldquo;{partnerHighlights[quoteIdx].quote}&rdquo;
-                </p>
-                <div className="mt-6">
-                  <p className="text-[14px] font-semibold text-[#741B20]">
-                    {partnerHighlights[quoteIdx].author}
-                  </p>
-                  <p className="text-[12px] text-[#5C5752]">
-                    {partnerHighlights[quoteIdx].role}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuoteIdx((i) => (i <= 0 ? partnerHighlights.length - 1 : i - 1))
-                    }
-                    aria-label="Previous highlight"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E0D8] text-[#292725] transition-colors hover:border-[#741B20] hover:text-[#741B20] cursor-pointer"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <div className="flex items-center gap-1.5">
-                    {partnerHighlights.map((_, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setQuoteIdx(idx)}
-                        aria-label={`Highlight ${idx + 1}`}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          quoteIdx === idx ? 'w-5 bg-[#741B20]' : 'w-2 bg-[#E5E0D8]'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setQuoteIdx((i) => (i >= partnerHighlights.length - 1 ? 0 : i + 1))
-                    }
-                    aria-label="Next highlight"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E0D8] text-[#292725] transition-colors hover:border-[#741B20] hover:text-[#741B20] cursor-pointer"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
           </Container>
         </section>
 
@@ -277,15 +238,6 @@ export default function About() {
             ))}
           </div>
         </section>
-
-        {/* 08. Final CTA */}
-        <CTASection
-          label="Partner With Us"
-          title="Let's Build Better Food Solutions Together."
-          description="Connect with Foodverse Global to explore our product portfolio or discuss institutional and private-label partnerships."
-          primaryButton={{ label: 'Get in Touch', to: '/contact' }}
-          secondaryButton={{ label: 'Explore Products', to: '/products' }}
-        />
       </main>
 
       <Footer />

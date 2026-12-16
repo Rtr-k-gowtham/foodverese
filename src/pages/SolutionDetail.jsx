@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Globe, ShieldCheck, Layers, X } from 'lucide-react';
 import Header from '../components/layout/Header';
@@ -18,17 +18,7 @@ export default function SolutionDetail() {
   const solution =
     solutionDetails.find((s) => s.id === solutionId) || solutionDetails[0];
 
-  const [activeImg, setActiveImg] = useState(0);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
-
-  useEffect(() => {
-    setActiveImg(0);
-  }, [solutionId]);
-
-  const gallery = [
-    { src: solution.image, label: 'Solution Overview' },
-    { src: solution.secondaryImage, label: 'Culinary & Retort Scale' },
-  ];
 
   const relatedSolutions = solutionDetails
     .filter((s) => s.id !== solution.id)
@@ -61,40 +51,16 @@ export default function SolutionDetail() {
             </div>
 
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-              {/* Left: Gallery & Highlights */}
+              {/* Left: Single Solution Visual & Highlights */}
               <div className="lg:col-span-5">
                 <div className="border border-[#E5E0D8] bg-white p-4">
                   <div className="aspect-[4/3.6] w-full overflow-hidden bg-white">
                     <img
-                      src={gallery[activeImg].src}
-                      alt={`${solution.title} — ${gallery[activeImg].label}`}
+                      src={solution.image}
+                      alt={solution.title}
                       className="h-full w-full object-cover"
                     />
                   </div>
-                </div>
-
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  {gallery.map((item, idx) => (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => setActiveImg(idx)}
-                      className={`flex items-center gap-2.5 border p-2 text-left transition-colors cursor-pointer ${
-                        activeImg === idx
-                          ? 'border-[#741B20] bg-white'
-                          : 'border-[#E5E0D8] bg-white hover:border-[#B69A63]'
-                      }`}
-                    >
-                      <img
-                        src={item.src}
-                        alt={item.label}
-                        className="h-12 w-14 shrink-0 bg-white object-cover"
-                      />
-                      <span className="text-[12px] font-medium text-[#292725]">
-                        {item.label}
-                      </span>
-                    </button>
-                  ))}
                 </div>
 
                 <div className="mt-6 grid grid-cols-3 gap-3 border border-[#E5E0D8] bg-white p-4 text-center">

@@ -41,7 +41,7 @@ export default function PrivateLabel() {
                 <div className="border border-[#E5E0D8] bg-white p-2">
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
-                      src="/images/retort-manufacturing.jpg"
+                      src="/images/Solutions/private-lable.png"
                       alt="Private label retort pouch manufacturing line"
                       className="h-full w-full object-cover"
                     />
